@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M1.6 Hybrid Recommender Visualizer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <div class="logo">🥗</div>
+      <div class="title">
+        <small>UIT · LT26-AI002</small>
+        <strong>m1.6 / hybrid-recommender</strong>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="training" role="tab">flow.training</button>
+      <button class="tab" data-tab="recommend" role="tab">flow.recommend</button>
+      <button class="tab" data-tab="overview" role="tab">overview</button>
+      <button class="tab" data-tab="playground" role="tab">playground</button>
+    </nav>
+
+    <span class="topbar-spacer"></span>
+
+    <div class="topbar-actions">
+      <button id="btn-theme" class="btn-theme" title="Toggle theme">☼</button>
+      <button id="btn-chat" class="btn-ask" title="Hỏi Claude Code">💬 ask</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="flow-pane" class="pane active">
+      <div id="canvas-wrap">
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#8a7355" />
+            </marker>
+            <marker id="arrow-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#d68d56" />
+            </marker>
+            <linearGradient id="edge-active-gradient" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stop-color="#8a7355" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#d68d56" stop-opacity="1" />
+            </linearGradient>
+            <radialGradient id="token-glow">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="1" />
+              <stop offset="60%" stop-color="#d68d56" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#d68d56" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g id="layer-edges"></g>
+          <g id="layer-nodes"></g>
+          <g id="layer-token"></g>
+        </svg>
+      </div>
+      <div id="flow-legend"></div>
+      <div id="anim-dock">
+        <button id="btn-play" class="dock-play" title="Play animation">▶</button>
+        <button id="btn-step" class="dock-icon" title="Step 1 edge">⏭</button>
+        <button id="btn-reset" class="dock-icon" title="Reset">⟲</button>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <span class="dock-speed">
+          <small>speed</small>
+          <input type="range" id="anim-speed" min="0.5" max="2" step="0.25" value="1" />
+          <strong id="speed-label">1×</strong>
+        </span>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <span class="dock-status" id="anim-status">step — / —</span>
+      </div>
+    </section>
+
+    <section id="overview-pane" class="pane">
+      <div id="overview-root"></div>
+    </section>
+
+    <section id="playground-pane" class="pane">
+      <div id="playground-root"></div>
+    </section>
+
+    <div id="sp-separator" aria-hidden="true"></div>
+    <aside id="side-panel" class="hidden" aria-hidden="true">
+      <div class="sp-glow" aria-hidden="true"></div>
+      <div id="sp-body"></div>
+    </aside>
+
+    <div id="math-overlay" class="hidden" role="dialog" aria-hidden="true">
+      <div class="math-card">
+        <header>
+          <h3 id="math-title">Math</h3>
+          <button id="math-close">✕</button>
+        </header>
+        <div id="math-body"></div>
+      </div>
+    </div>
+
+    <aside id="chat-dock" class="hidden" aria-hidden="true">
+      <header class="chat-header">
+        <span class="status-dot" id="chat-status" data-state="offline" title="Bridge offline"></span>
+        <strong>Claude Code</strong>
+        <small id="chat-mode-label">copy-prompt</small>
+        <span style="flex:1"></span>
+        <button id="chat-clear" title="Xóa lịch sử">🗑</button>
+        <button id="chat-min" title="Thu nhỏ">—</button>
+        <button id="chat-close" title="Đóng">✕</button>
+      </header>
+      <div id="chat-history" class="chat-history"></div>
+      <footer class="chat-footer">
+        <textarea id="chat-input" rows="3" placeholder="Hỏi gì đó về M1.6, ví dụ: 'Giải thích NDCG@10'…"></textarea>
+        <div class="chat-actions">
+          <button id="chat-copy" title="Copy prompt vào clipboard">📋 Copy</button>
+          <button id="chat-send" title="Gửi tới bridge" disabled>🚀 Send</button>
+        </div>
+      </footer>
+    </aside>
+  </main>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/math-viz.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/overview.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

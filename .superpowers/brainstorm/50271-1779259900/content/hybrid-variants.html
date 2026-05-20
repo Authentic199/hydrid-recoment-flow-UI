@@ -1,0 +1,142 @@
+<h2>Lai 3 hướng — chốt typography heading</h2>
+<p class="subtitle">Cả 2 variant đều dùng: nền giấy kem (A), glass card + warm glow (B), mono cho UI/số/code (C). Khác duy nhất ở <strong>heading</strong>.</p>
+
+<div class="split">
+
+  <!-- ========== V1: ALL MONO ========== -->
+  <div class="mockup">
+    <div class="mockup-header">V1 · All-mono — heading cũng mono, "engineer notebook"</div>
+    <div class="mockup-body" style="padding:0">
+
+      <div style="background:#f4ede0;background-image:radial-gradient(ellipse at top right,rgba(214,141,86,0.08),transparent 60%),radial-gradient(ellipse at bottom left,rgba(122,165,140,0.06),transparent 55%);padding:0;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118;min-height:380px">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid rgba(43,33,24,0.12);background:rgba(255,253,246,0.55);backdrop-filter:blur(8px)">
+          <div>
+            <div style="font-size:9px;letter-spacing:2px;color:#8a7355;text-transform:uppercase">UIT · LT26-AI002</div>
+            <div style="font-size:14px;font-weight:700;letter-spacing:-0.3px;margin-top:2px">m1.6 / hybrid-recommender</div>
+          </div>
+          <div style="display:flex;gap:6px;font-size:11px">
+            <span style="padding:5px 11px;background:#2b2118;color:#f4ede0;border-radius:4px">flow.training</span>
+            <span style="padding:5px 11px;color:#5a4a30">flow.recommend</span>
+            <span style="padding:5px 11px;color:#5a4a30">overview</span>
+            <span style="padding:5px 11px;color:#5a4a30">playground</span>
+          </div>
+        </div>
+
+        <div style="padding:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px">
+
+          <div style="background:rgba(255,253,246,0.65);border:1px solid rgba(43,33,24,0.10);border-radius:14px;padding:16px 18px;backdrop-filter:blur(12px) saturate(1.1);box-shadow:0 8px 28px -16px rgba(214,141,86,0.45),0 1px 0 rgba(255,255,255,0.7) inset;position:relative">
+            <div style="position:absolute;top:-1px;right:14px;width:80px;height:2px;background:linear-gradient(90deg,transparent,#d68d56,transparent)"></div>
+            <div style="font-size:9px;letter-spacing:1.4px;color:#8a7355;text-transform:uppercase">node · t_tfidf</div>
+            <div style="font-size:15px;font-weight:700;margin:4px 0 8px">tfidf_vectorizer.fit_transform()</div>
+            <div style="font-size:11px;color:#5a4a30;line-height:1.6;margin-bottom:12px">Học vocabulary từ name + ingredient → ma trận sparse 10k×50k</div>
+            <div style="background:#fffdf6;border:1px solid #e6d9b8;border-radius:6px;padding:9px 11px;font-size:10.5px;line-height:1.7">
+              <span style="color:#8a7355">→</span> <span style="color:#2b6a4a;font-weight:600">ngram_range</span> <span style="color:#a04030">=</span> (1, 2)<br>
+              <span style="color:#8a7355">→</span> <span style="color:#2b6a4a;font-weight:600">min_df</span> <span style="color:#a04030">=</span> 2<br>
+              <span style="color:#8a7355">→</span> <span style="color:#2b6a4a;font-weight:600">max_features</span> <span style="color:#a04030">=</span> 50_000
+            </div>
+          </div>
+
+          <div style="background:rgba(255,253,246,0.55);border:1px solid rgba(43,33,24,0.10);border-radius:14px;padding:16px 18px;backdrop-filter:blur(12px);box-shadow:0 8px 28px -16px rgba(122,165,140,0.40),0 1px 0 rgba(255,255,255,0.7) inset;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(214,141,86,0.18),transparent 70%);pointer-events:none"></div>
+            <div style="font-size:9px;letter-spacing:1.4px;color:#8a7355;text-transform:uppercase">ndcg@10 · hybrid · expected</div>
+            <div style="font-size:34px;font-weight:700;margin-top:4px;letter-spacing:-1.5px;color:#2b2118">0.18<span style="color:#8a7355;font-size:18px;font-weight:400">–</span>0.23</div>
+            <div style="display:flex;gap:6px;align-items:center;margin-top:10px;font-size:10px">
+              <span style="padding:2px 8px;background:rgba(122,165,140,0.18);border:1px solid rgba(122,165,140,0.4);color:#2b6a4a;border-radius:100px">> popularity</span>
+              <span style="color:#8a7355">α* ≈ 0.4–0.6</span>
+            </div>
+            <div style="height:6px;background:rgba(43,33,24,0.06);border-radius:100px;margin-top:12px;overflow:hidden">
+              <div style="width:73%;height:100%;background:linear-gradient(90deg,#7aa58c,#d68d56);border-radius:100px"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== V2: SERIF HEADING + MONO BODY ========== -->
+  <div class="mockup">
+    <div class="mockup-header">V2 · Serif heading + mono body — "data-driven academic paper"</div>
+    <div class="mockup-body" style="padding:0">
+
+      <div style="background:#f4ede0;background-image:radial-gradient(ellipse at top right,rgba(214,141,86,0.08),transparent 60%),radial-gradient(ellipse at bottom left,rgba(122,165,140,0.06),transparent 55%);padding:0;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118;min-height:380px">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid rgba(43,33,24,0.12);background:rgba(255,253,246,0.55);backdrop-filter:blur(8px)">
+          <div>
+            <div style="font-size:9px;letter-spacing:2px;color:#8a7355;text-transform:uppercase;font-family:'JetBrains Mono',monospace">UIT · LT26-AI002</div>
+            <div style="font-size:18px;font-weight:600;letter-spacing:-0.3px;margin-top:0;font-family:'Crimson Pro','Source Serif Pro',Georgia,serif">M1.6 — Hybrid Recommender</div>
+          </div>
+          <div style="display:flex;gap:6px;font-size:11px;font-family:'JetBrains Mono',monospace">
+            <span style="padding:5px 11px;background:#2b2118;color:#f4ede0;border-radius:4px">flow.training</span>
+            <span style="padding:5px 11px;color:#5a4a30">flow.recommend</span>
+            <span style="padding:5px 11px;color:#5a4a30">overview</span>
+            <span style="padding:5px 11px;color:#5a4a30">playground</span>
+          </div>
+        </div>
+
+        <div style="padding:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px">
+
+          <div style="background:rgba(255,253,246,0.65);border:1px solid rgba(43,33,24,0.10);border-radius:14px;padding:16px 18px;backdrop-filter:blur(12px) saturate(1.1);box-shadow:0 8px 28px -16px rgba(214,141,86,0.45),0 1px 0 rgba(255,255,255,0.7) inset;position:relative">
+            <div style="position:absolute;top:-1px;right:14px;width:80px;height:2px;background:linear-gradient(90deg,transparent,#d68d56,transparent)"></div>
+            <div style="font-size:9px;letter-spacing:1.4px;color:#8a7355;text-transform:uppercase;font-family:'JetBrains Mono',monospace">Node · T_TFIDF</div>
+            <div style="font-size:19px;font-weight:600;margin:4px 0 8px;font-family:'Crimson Pro','Source Serif Pro',Georgia,serif;letter-spacing:-0.3px">TF-IDF Vectorizer</div>
+            <div style="font-size:11px;color:#5a4a30;line-height:1.6;margin-bottom:12px;font-family:'JetBrains Mono',monospace">Học vocabulary từ name + ingredient → ma trận sparse 10k×50k</div>
+            <div style="background:#fffdf6;border:1px solid #e6d9b8;border-radius:6px;padding:9px 11px;font-size:10.5px;line-height:1.7;font-family:'JetBrains Mono',monospace">
+              <span style="color:#8a7355">→</span> <span style="color:#2b6a4a;font-weight:600">ngram_range</span> <span style="color:#a04030">=</span> (1, 2)<br>
+              <span style="color:#8a7355">→</span> <span style="color:#2b6a4a;font-weight:600">min_df</span> <span style="color:#a04030">=</span> 2<br>
+              <span style="color:#8a7355">→</span> <span style="color:#2b6a4a;font-weight:600">max_features</span> <span style="color:#a04030">=</span> 50_000
+            </div>
+          </div>
+
+          <div style="background:rgba(255,253,246,0.55);border:1px solid rgba(43,33,24,0.10);border-radius:14px;padding:16px 18px;backdrop-filter:blur(12px);box-shadow:0 8px 28px -16px rgba(122,165,140,0.40),0 1px 0 rgba(255,255,255,0.7) inset;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(214,141,86,0.18),transparent 70%);pointer-events:none"></div>
+            <div style="font-size:9px;letter-spacing:1.4px;color:#8a7355;text-transform:uppercase;font-family:'JetBrains Mono',monospace">NDCG@10 · Hybrid · Expected</div>
+            <div style="font-size:38px;font-weight:600;margin-top:2px;letter-spacing:-1.5px;color:#2b2118;font-family:'Crimson Pro','Source Serif Pro',Georgia,serif">0.18<span style="color:#8a7355;font-size:22px;font-weight:400">–</span>0.23</div>
+            <div style="display:flex;gap:6px;align-items:center;margin-top:10px;font-size:10px;font-family:'JetBrains Mono',monospace">
+              <span style="padding:2px 8px;background:rgba(122,165,140,0.18);border:1px solid rgba(122,165,140,0.4);color:#2b6a4a;border-radius:100px">> popularity</span>
+              <span style="color:#8a7355">α* ≈ 0.4–0.6</span>
+            </div>
+            <div style="height:6px;background:rgba(43,33,24,0.06);border-radius:100px;margin-top:12px;overflow:hidden">
+              <div style="width:73%;height:100%;background:linear-gradient(90deg,#7aa58c,#d68d56);border-radius:100px"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="options" style="margin-top:24px">
+  <div class="option" data-choice="v1" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>V1 — All-mono</h3>
+      <p>Heading cũng mono. Cảm giác "engineer notebook", uniform, ít distraction.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="v2" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>V2 — Serif heading + mono body</h3>
+      <p>Heading serif (Crimson Pro / Source Serif). Cảm giác "data-driven academic paper", dễ tạo cấp độ thị giác. Hợp với defense.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="other" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Khác — mình mô tả trong terminal</h3>
+      <p>Trả lời text, ví dụ "ít glow hơn", "tăng contrast", "đổi accent".</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px;padding:14px 18px;background:rgba(255,255,255,0.04);border-left:3px solid #d68d56;border-radius:6px">
+  <div style="font-size:13px;line-height:1.65">
+    <strong>Đã thực hiện trên cả 2 variant:</strong> đổi <em>glow tím (B gốc) → glow hổ phách warm</em> để khớp tone giấy. Glass card dùng <em>white-frosted</em> 55–65% opacity + blur 12px + soft shadow, không phải dark glass. Accent: hổ phách <code>#d68d56</code> (warm) + xanh rêu <code>#7aa58c</code> (cool) — vẫn giữ tinh thần food/nutrition của project.
+  </div>
+</div>

@@ -1,0 +1,235 @@
+<h2>v2 — đã áp 4 nhóm tinh chỉnh</h2>
+<p class="subtitle">Side panel có chiều sâu, subgraph cân bằng, dock pill mạnh hơn, tabs căn lề trái với khối INPUT.</p>
+
+<div class="mockup">
+  <div class="mockup-header">M1.6 Visualizer · v2 · idle state</div>
+  <div class="mockup-body" style="padding:0;background:#f4ede0;background-image:radial-gradient(ellipse at top right,rgba(214,141,86,0.08),transparent 55%),radial-gradient(ellipse at bottom left,rgba(122,165,140,0.06),transparent 50%)">
+
+    <div style="background:rgba(255,253,246,0.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,33,24,0.10);padding:11px 24px;display:flex;align-items:center;gap:0;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118;position:relative">
+      <div style="display:flex;align-items:center;gap:10px;width:220px;flex-shrink:0">
+        <div style="width:26px;height:26px;border:1.5px solid #2b2118;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px">🥗</div>
+        <div>
+          <div style="font-size:8px;letter-spacing:1.6px;color:#8a7355">UIT · LT26-AI002</div>
+          <div style="font-size:12.5px;font-weight:700">m1.6 / hybrid-recommender</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;font-size:11px">
+        <span style="padding:6px 12px;background:#2b2118;color:#f4ede0;border-radius:6px">flow.training</span>
+        <span style="padding:6px 12px;color:#5a4a30">flow.recommend</span>
+        <span style="padding:6px 12px;color:#5a4a30">overview</span>
+        <span style="padding:6px 12px;color:#5a4a30">playground</span>
+      </div>
+      <span style="flex:1"></span>
+      <div style="display:flex;gap:6px">
+        <button style="background:rgba(255,253,246,0.6);border:1px solid rgba(43,33,24,0.15);padding:5px 9px;border-radius:6px;font-family:inherit;font-size:11px;color:#2b2118">☼</button>
+        <button style="background:#d68d56;color:#fff;border:none;padding:5px 11px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:700">💬 ask</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 380px;min-height:520px;position:relative">
+
+      <div style="position:absolute;top:0;bottom:0;right:380px;width:1px;background:linear-gradient(180deg,transparent 0%,rgba(122,165,140,0.55) 18%,rgba(122,165,140,0.55) 82%,transparent 100%);z-index:2"></div>
+
+      <div style="position:relative;background-image:linear-gradient(rgba(43,33,24,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(43,33,24,0.04) 1px,transparent 1px);background-size:24px 24px;padding:24px">
+        <svg viewBox="0 0 700 460" style="width:100%;height:100%;display:block">
+          <defs>
+            <marker id="V2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a7355"/></marker>
+            <marker id="V2-arr-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d68d56"/></marker>
+            <linearGradient id="V2-edge-active" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stop-color="#8a7355" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#d68d56" stop-opacity="1"/>
+            </linearGradient>
+            <radialGradient id="V2-token">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="1"/>
+              <stop offset="60%" stop-color="#d68d56" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#d68d56" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect x="20" y="115" width="160" height="245" rx="14" fill="rgba(109,181,255,0.07)"/>
+          <text x="32" y="135" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a7a9a" letter-spacing="1.4">— INPUT</text>
+
+          <rect x="200" y="80" width="200" height="170" rx="14" fill="rgba(122,165,140,0.07)"/>
+          <text x="212" y="100" font-family="JetBrains Mono,monospace" font-size="9" fill="#3a6a4a" letter-spacing="1.4">— CB · CONTENT-BASED</text>
+
+          <rect x="200" y="270" width="200" height="170" rx="14" fill="rgba(255,209,102,0.08)"/>
+          <text x="212" y="290" font-family="JetBrains Mono,monospace" font-size="9" fill="#8a6a30" letter-spacing="1.4">— EMBEDDING</text>
+
+          <rect x="420" y="80" width="200" height="170" rx="14" fill="rgba(214,141,86,0.07)"/>
+          <text x="432" y="100" font-family="JetBrains Mono,monospace" font-size="9" fill="#8a4a30" letter-spacing="1.4">— CF · COLLABORATIVE</text>
+
+          <rect x="420" y="270" width="200" height="170" rx="14" fill="rgba(43,33,24,0.04)"/>
+          <text x="432" y="290" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a4a30" letter-spacing="1.4">— OUTPUT · RANKER</text>
+
+          <path d="M 175 165 L 215 140" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#V2-arr)" opacity="0.55"/>
+          <path d="M 175 240 L 215 165" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#V2-arr)" opacity="0.55"/>
+          <path d="M 175 315 L 215 320" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#V2-arr)" opacity="0.55"/>
+          <path d="M 175 240 L 215 165" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#V2-arr)" opacity="0.55"/>
+          <path d="M 175 315 L 215 350" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#V2-arr)" opacity="0.55"/>
+          <path d="M 395 320 Q 410 320 435 200" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#V2-arr)" opacity="0.55"/>
+          <path d="M 395 200 Q 460 240 480 290" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#V2-arr)" opacity="0.55"/>
+          <path d="M 600 200 Q 580 240 540 290" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#V2-arr)" opacity="0.55"/>
+
+          <path d="M 395 140 Q 410 140 435 165" stroke="url(#V2-edge-active)" stroke-width="2.2" fill="none" marker-end="url(#V2-arr-active)" filter="drop-shadow(0 0 6px rgba(214,141,86,0.45))"/>
+
+          <g>
+            <rect x="35" y="135" width="130" height="60" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="35" y="135" width="130" height="3" fill="#6db5ff" opacity="0.7"/>
+            <text x="48" y="153" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">INPUT</text>
+            <text x="48" y="171" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2b2118" font-weight="700">recipes</text>
+            <text x="48" y="186" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a4a30">~10k · pg</text>
+          </g>
+          <g>
+            <rect x="35" y="210" width="130" height="60" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="35" y="210" width="130" height="3" fill="#6db5ff" opacity="0.7"/>
+            <text x="48" y="228" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">INPUT</text>
+            <text x="48" y="246" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2b2118" font-weight="700">user_ratings</text>
+            <text x="48" y="261" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a4a30">≥1★ rows</text>
+          </g>
+          <g>
+            <rect x="35" y="285" width="130" height="60" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="35" y="285" width="130" height="3" fill="#6db5ff" opacity="0.7"/>
+            <text x="48" y="303" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">INPUT</text>
+            <text x="48" y="321" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2b2118" font-weight="700">profiles</text>
+            <text x="48" y="336" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a4a30">user dim</text>
+          </g>
+
+          <g style="cursor:pointer">
+            <rect x="220" y="115" width="170" height="60" rx="11" fill="rgba(255,253,246,0.85)" stroke="#d68d56" stroke-width="1.5" filter="drop-shadow(0 6px 14px rgba(214,141,86,0.32))"/>
+            <rect x="220" y="115" width="170" height="3" fill="#7aa58c" opacity="0.9"/>
+            <text x="233" y="133" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">CB · TF-IDF · hovered</text>
+            <text x="233" y="151" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2b2118" font-weight="700">tfidf.fit()</text>
+            <text x="233" y="166" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a4a30">10k × 50k sparse</text>
+          </g>
+          <g>
+            <rect x="220" y="190" width="170" height="50" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="220" y="190" width="170" height="3" fill="#7aa58c" opacity="0.7"/>
+            <text x="233" y="208" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">CB · SCORE</text>
+            <text x="233" y="226" font-family="JetBrains Mono,monospace" font-size="11" fill="#2b2118" font-weight="700">cb_score · cosine</text>
+          </g>
+
+          <g>
+            <rect x="220" y="305" width="170" height="60" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="220" y="305" width="170" height="3" fill="#ffd166" opacity="0.7"/>
+            <text x="233" y="323" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">EMB · MINILM</text>
+            <text x="233" y="341" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2b2118" font-weight="700">encoder.fit()</text>
+            <text x="233" y="356" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a4a30">dim=384 · hf</text>
+          </g>
+          <g>
+            <rect x="220" y="380" width="170" height="50" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="220" y="380" width="170" height="3" fill="#ffd166" opacity="0.7"/>
+            <text x="233" y="398" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">EMB · STORE</text>
+            <text x="233" y="416" font-family="JetBrains Mono,monospace" font-size="11" fill="#2b2118" font-weight="700">pgvector · HNSW</text>
+          </g>
+
+          <g>
+            <rect x="440" y="115" width="160" height="60" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="440" y="115" width="160" height="3" fill="#d68d56" opacity="0.7"/>
+            <text x="453" y="133" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">CF · FUNK SVD</text>
+            <text x="453" y="151" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2b2118" font-weight="700">svd.fit()</text>
+            <text x="453" y="166" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a4a30">k=50 · n_epochs=20</text>
+          </g>
+          <g>
+            <rect x="440" y="190" width="160" height="50" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="440" y="190" width="160" height="3" fill="#d68d56" opacity="0.7"/>
+            <text x="453" y="208" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">CF · USER VEC</text>
+            <text x="453" y="226" font-family="JetBrains Mono,monospace" font-size="11" fill="#2b2118" font-weight="700">user_embedding</text>
+          </g>
+
+          <g>
+            <rect x="440" y="305" width="160" height="60" rx="11" fill="rgba(255,253,246,0.7)" stroke="rgba(43,33,24,0.12)" stroke-width="1.2"/>
+            <rect x="440" y="305" width="160" height="3" fill="#2b2118" opacity="0.7"/>
+            <text x="453" y="323" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">OUTPUT · RANK</text>
+            <text x="453" y="341" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2b2118" font-weight="700">hybrid_score</text>
+            <text x="453" y="356" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a4a30">α·CF + (1−α)·CB</text>
+          </g>
+          <g>
+            <rect x="440" y="380" width="160" height="50" rx="11" fill="rgba(255,253,246,0.7)" stroke="rgba(43,33,24,0.12)" stroke-width="1.2"/>
+            <rect x="440" y="380" width="160" height="3" fill="#2b2118" opacity="0.7"/>
+            <text x="453" y="398" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">OUTPUT · TOP-K</text>
+            <text x="453" y="416" font-family="JetBrains Mono,monospace" font-size="11" fill="#2b2118" font-weight="700">→ M1.7 API</text>
+          </g>
+
+          <ellipse cx="418" cy="148" rx="20" ry="5" fill="url(#V2-token)" opacity="0.85" transform="rotate(28 418 148)"/>
+          <circle cx="425" cy="156" r="5" fill="#ffd166" filter="drop-shadow(0 0 6px rgba(255,209,102,0.85))"/>
+        </svg>
+
+        <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(255,253,246,0.92);backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(43,33,24,0.14);border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:11px;box-shadow:0 14px 32px -10px rgba(214,141,86,0.5),0 4px 12px -4px rgba(43,33,24,0.18),0 1px 0 rgba(255,255,255,0.7) inset;font-family:'JetBrains Mono',monospace;font-size:10.5px">
+          <button style="background:#2b2118;color:#f4ede0;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:12px;box-shadow:0 2px 6px rgba(43,33,24,0.3)">▶</button>
+          <button style="background:transparent;border:none;color:#5a4a30;padding:4px 8px;font-family:inherit;cursor:pointer">⏭</button>
+          <button style="background:transparent;border:none;color:#5a4a30;padding:4px 8px;font-family:inherit;cursor:pointer">⟲</button>
+          <span style="width:1px;height:16px;background:rgba(43,33,24,0.18)"></span>
+          <span style="display:flex;align-items:center;gap:7px">
+            <span style="font-size:9px;color:#8a7355">speed</span>
+            <span style="display:inline-block;width:64px;height:3px;background:rgba(43,33,24,0.1);border-radius:100px;position:relative">
+              <span style="position:absolute;left:0;top:0;width:50%;height:100%;background:#d68d56;border-radius:100px"></span>
+              <span style="position:absolute;left:50%;top:-3px;width:9px;height:9px;background:#d68d56;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 6px rgba(214,141,86,0.5)"></span>
+            </span>
+            <span style="font-weight:700;color:#2b2118">1×</span>
+          </span>
+          <span style="width:1px;height:16px;background:rgba(43,33,24,0.18)"></span>
+          <span style="font-size:9px;color:#8a7355">step 4 / 14</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,253,246,0.78);backdrop-filter:blur(20px) saturate(1.2);box-shadow:-12px 0 32px -10px rgba(43,33,24,0.18),inset 1px 0 0 rgba(255,255,255,0.8);padding:18px 18px;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118;overflow:hidden;position:relative">
+        <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:radial-gradient(circle,rgba(214,141,86,0.18),transparent 70%);pointer-events:none"></div>
+
+        <div style="background:rgba(255,253,246,0.7);border:1px solid rgba(122,165,140,0.35);border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;position:relative;box-shadow:0 1px 0 rgba(255,255,255,0.6) inset">
+          <div>
+            <div style="font-size:8px;letter-spacing:1.6px;color:#8a7355">NODE · T_TFIDF</div>
+            <div style="font-size:14px;font-weight:700;margin-top:3px;letter-spacing:-0.2px">tfidf.fit()</div>
+            <div style="font-size:10px;color:#3a6a4a;margin-top:3px;font-weight:600">CB · Content-Based · TF-IDF</div>
+          </div>
+          <button style="background:rgba(255,253,246,0.7);border:1px solid rgba(43,33,24,0.12);width:24px;height:24px;border-radius:6px;cursor:pointer;color:#5a4a30;font-size:11px">✕</button>
+        </div>
+
+        <div style="background:rgba(122,165,140,0.06);border:1px solid rgba(122,165,140,0.18);border-radius:10px;padding:10px 12px;margin-bottom:10px">
+          <div style="font-size:9px;letter-spacing:1.4px;color:#3a6a4a;margin-bottom:5px;font-weight:600">— ROLE</div>
+          <div style="font-size:11px;line-height:1.6;color:#2b2118">Học vocabulary từ tên + ingredient của recipe → ma trận sparse 10k×50k phục vụ cosine similarity.</div>
+        </div>
+
+        <div style="background:rgba(109,181,255,0.05);border:1px solid rgba(109,181,255,0.18);border-radius:10px;padding:10px 12px;margin-bottom:10px">
+          <div style="font-size:9px;letter-spacing:1.4px;color:#5a7a9a;margin-bottom:6px;font-weight:600">— FILES</div>
+          <div style="background:rgba(255,253,246,0.7);border:1px solid rgba(43,33,24,0.10);border-radius:6px;padding:6px 9px;font-size:10.5px;color:#2b2118;display:flex;justify-content:space-between;align-items:center">
+            <span style="color:#a04030;font-weight:600">content_based_tfidf.py</span>
+            <span style="color:#8a7355">L33–57</span>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.25);border-radius:10px;padding:10px 12px;margin-bottom:14px">
+          <div style="font-size:9px;letter-spacing:1.4px;color:#8a6a30;margin-bottom:6px;font-weight:600">— PARAMS</div>
+          <div style="background:rgba(255,253,246,0.7);border:1px solid rgba(43,33,24,0.10);border-radius:6px;padding:8px 10px;font-size:10.5px;line-height:1.75">
+            <span style="color:#2b6a4a;font-weight:600">ngram_range</span> <span style="color:#a04030">=</span> (1, 2)<br>
+            <span style="color:#2b6a4a;font-weight:600">min_df</span> <span style="color:#a04030">=</span> 2<br>
+            <span style="color:#2b6a4a;font-weight:600">max_features</span> <span style="color:#a04030">=</span> 50_000
+          </div>
+        </div>
+
+        <button style="width:100%;background:#d68d56;color:#fff;border:none;padding:10px 12px;border-radius:8px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;letter-spacing:0.3px;box-shadow:0 4px 12px -4px rgba(214,141,86,0.5)">▶ open viz · tf-idf</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px;padding:14px 18px;background:rgba(255,255,255,0.04);border-left:3px solid #7aa58c;border-radius:6px">
+  <div style="font-size:13px;line-height:1.7">
+    <strong>Đã áp 4 nhóm tinh chỉnh từ otimize-plan.txt:</strong>
+    <br>① <b>Side panel</b>: blur 20px + saturate, shadow -12px sang trái, separator dọc 1px màu xanh rêu (cùng tông CB border) ngăn cách canvas. ROLE/FILES/PARAMS thành 3 card riêng có tint xanh rêu / xanh dương / vàng.
+    <br>② <b>Subgraph balance</b>: INPUT thu hẹp (245px), 3 node sát nhau hơn. CF mở rộng = CB (200×170). Thêm khối <b>OUTPUT · RANKER</b> bên phải dưới.
+    <br>③ <b>Floating dock</b>: pill bo 999px, shadow lớp đôi, saturate 1.1, inset highlight. Căn giữa chỉ phần canvas (left:50% trong grid col 1).
+    <br>④ <b>Topbar</b>: brand fixed 220px, tabs căn lề trái ngay sau brand → trục thị giác thẳng cột với mép trái khối INPUT.
+  </div>
+</div>
+
+<div class="options" style="margin-top:18px">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>OK — viết spec</h3><p>Chốt visual v2.</p></div>
+  </div>
+  <div class="option" data-choice="tweak2" onclick="toggleSelect(this)">
+    <div class="letter">✎</div>
+    <div class="content"><h3>Vẫn chỉnh tiếp</h3><p>Mô tả text điểm muốn đổi thêm.</p></div>
+  </div>
+</div>

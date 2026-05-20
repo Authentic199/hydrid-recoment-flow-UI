@@ -1,0 +1,167 @@
+<h2>Topbar layout — chữa chỗ chật nhất của site hiện tại</h2>
+<p class="subtitle">Hiện có: brand · 4 tabs · Play/Step/Reset · slider speed · theme · chat. Dồn 1 dòng quá chật. 3 cách bố trí lại:</p>
+
+<div class="mockup">
+  <div class="mockup-header">A · Two-tier — row 1 navigation, row 2 contextual toolbar (chỉ hiện khi ở flow tab)</div>
+  <div class="mockup-body" style="padding:0">
+
+    <div style="background:rgba(255,253,246,0.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,33,24,0.10);padding:12px 22px;display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118">
+      <div style="display:flex;align-items:center;gap:10px;min-width:240px">
+        <div style="width:28px;height:28px;border:1.5px solid #2b2118;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px">🥗</div>
+        <div>
+          <div style="font-size:8px;letter-spacing:1.6px;color:#8a7355">UIT · LT26-AI002</div>
+          <div style="font-size:13px;font-weight:700">m1.6 / hybrid-recommender</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;flex:1;justify-content:center;font-size:11.5px">
+        <span style="padding:7px 13px;background:#2b2118;color:#f4ede0;border-radius:6px">flow.training</span>
+        <span style="padding:7px 13px;color:#5a4a30">flow.recommend</span>
+        <span style="padding:7px 13px;color:#5a4a30">overview</span>
+        <span style="padding:7px 13px;color:#5a4a30">playground</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button style="background:rgba(255,253,246,0.6);border:1px solid rgba(43,33,24,0.15);padding:6px 10px;border-radius:6px;font-family:inherit;font-size:11px;color:#2b2118;cursor:pointer">☼ light</button>
+        <button style="background:#d68d56;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">💬 ask</button>
+      </div>
+    </div>
+
+    <div style="background:#f4ede0;border-bottom:1px solid rgba(43,33,24,0.10);padding:8px 22px;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;font-size:11px;color:#5a4a30">
+      <span style="font-size:8px;letter-spacing:1.4px;color:#8a7355">FLOW · CONTROLS</span>
+      <span style="width:1px;height:14px;background:rgba(43,33,24,0.15)"></span>
+      <button style="background:rgba(255,253,246,0.7);border:1px solid rgba(43,33,24,0.12);padding:5px 11px;border-radius:5px;font-family:inherit;font-size:11px;color:#2b2118;cursor:pointer">▶ play</button>
+      <button style="background:rgba(255,253,246,0.7);border:1px solid rgba(43,33,24,0.12);padding:5px 11px;border-radius:5px;font-family:inherit;font-size:11px;color:#2b2118;cursor:pointer">⏭ step</button>
+      <button style="background:rgba(255,253,246,0.7);border:1px solid rgba(43,33,24,0.12);padding:5px 11px;border-radius:5px;font-family:inherit;font-size:11px;color:#2b2118;cursor:pointer">⟲ reset</button>
+      <span style="width:1px;height:14px;background:rgba(43,33,24,0.15)"></span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:10px;color:#8a7355">speed</span>
+        <span style="display:inline-block;width:90px;height:3px;background:rgba(43,33,24,0.1);border-radius:100px;position:relative">
+          <span style="position:absolute;left:0;top:0;width:50%;height:100%;background:#d68d56;border-radius:100px"></span>
+          <span style="position:absolute;left:50%;top:-4px;width:11px;height:11px;background:#d68d56;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 6px rgba(214,141,86,0.5)"></span>
+        </span>
+        <span style="font-size:10px;color:#2b2118;font-weight:700">1.0×</span>
+      </span>
+      <span style="flex:1"></span>
+      <span style="font-size:10px;color:#8a7355">12 nodes · 14 edges · ready</span>
+    </div>
+
+    <div style="height:90px;background:#f4ede0;background-image:linear-gradient(rgba(43,33,24,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(43,33,24,0.04) 1px,transparent 1px);background-size:24px 24px;display:flex;align-items:center;justify-content:center;color:#8a7355;font-family:'JetBrains Mono',monospace;font-size:11px">↓ canvas vùng nội dung ↓</div>
+  </div>
+</div>
+
+<div class="mockup" style="margin-top:14px">
+  <div class="mockup-header">B · Single row + segmented tabs ở dưới brand (giống Linear / Vercel)</div>
+  <div class="mockup-body" style="padding:0">
+    <div style="background:rgba(255,253,246,0.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,33,24,0.10);padding:12px 22px;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118">
+      <div style="display:flex;align-items:center;gap:10px;flex:1">
+        <div style="width:28px;height:28px;border:1.5px solid #2b2118;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px">🥗</div>
+        <div>
+          <div style="font-size:8px;letter-spacing:1.6px;color:#8a7355">UIT · LT26-AI002</div>
+          <div style="font-size:13px;font-weight:700">m1.6 / hybrid-recommender</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;border:1px solid rgba(43,33,24,0.12);background:rgba(255,253,246,0.5);padding:3px;border-radius:7px">
+        <button style="background:rgba(255,253,246,0.9);border:1px solid rgba(43,33,24,0.10);padding:5px 9px;border-radius:5px;font-family:inherit;font-size:11px;color:#2b2118;cursor:pointer;font-weight:700">▶</button>
+        <button style="background:transparent;border:none;padding:5px 9px;border-radius:5px;font-family:inherit;font-size:11px;color:#5a4a30;cursor:pointer">⏭</button>
+        <button style="background:transparent;border:none;padding:5px 9px;border-radius:5px;font-family:inherit;font-size:11px;color:#5a4a30;cursor:pointer">⟲</button>
+        <span style="width:1px;height:16px;background:rgba(43,33,24,0.15)"></span>
+        <span style="display:flex;align-items:center;gap:6px;padding:0 8px">
+          <span style="display:inline-block;width:60px;height:3px;background:rgba(43,33,24,0.1);border-radius:100px;position:relative">
+            <span style="position:absolute;left:0;top:0;width:50%;height:100%;background:#d68d56;border-radius:100px"></span>
+            <span style="position:absolute;left:50%;top:-3px;width:9px;height:9px;background:#d68d56;border-radius:50%;transform:translateX(-50%)"></span>
+          </span>
+          <span style="font-size:10px;color:#2b2118;font-weight:700">1×</span>
+        </span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button style="background:rgba(255,253,246,0.6);border:1px solid rgba(43,33,24,0.15);padding:6px 10px;border-radius:6px;font-family:inherit;font-size:11px;color:#2b2118;cursor:pointer">☼</button>
+        <button style="background:#d68d56;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">💬 ask</button>
+      </div>
+    </div>
+    <div style="background:#f4ede0;border-bottom:1px solid rgba(43,33,24,0.08);padding:0 22px;display:flex;gap:0;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;font-size:11.5px">
+      <span style="padding:11px 16px 9px;border-bottom:2px solid #d68d56;color:#2b2118;font-weight:700">flow.training</span>
+      <span style="padding:11px 16px 9px;border-bottom:2px solid transparent;color:#5a4a30;cursor:pointer">flow.recommend</span>
+      <span style="padding:11px 16px 9px;border-bottom:2px solid transparent;color:#5a4a30;cursor:pointer">overview</span>
+      <span style="padding:11px 16px 9px;border-bottom:2px solid transparent;color:#5a4a30;cursor:pointer">playground</span>
+      <span style="flex:1"></span>
+      <span style="padding:11px 0;color:#8a7355;font-size:10px;align-self:center">12 nodes · 14 edges</span>
+    </div>
+    <div style="height:90px;background:#f4ede0;background-image:linear-gradient(rgba(43,33,24,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(43,33,24,0.04) 1px,transparent 1px);background-size:24px 24px;display:flex;align-items:center;justify-content:center;color:#8a7355;font-family:'JetBrains Mono',monospace;font-size:11px">↓ canvas ↓</div>
+  </div>
+</div>
+
+<div class="mockup" style="margin-top:14px">
+  <div class="mockup-header">C · Topbar tối giản, anim controls thành floating dock dưới đáy canvas</div>
+  <div class="mockup-body" style="padding:0">
+    <div style="background:rgba(255,253,246,0.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,33,24,0.10);padding:12px 22px;display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118">
+      <div style="display:flex;align-items:center;gap:10px;min-width:240px">
+        <div style="width:28px;height:28px;border:1.5px solid #2b2118;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px">🥗</div>
+        <div>
+          <div style="font-size:8px;letter-spacing:1.6px;color:#8a7355">UIT · LT26-AI002</div>
+          <div style="font-size:13px;font-weight:700">m1.6 / hybrid-recommender</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;flex:1;justify-content:center;font-size:11.5px">
+        <span style="padding:7px 13px;background:#2b2118;color:#f4ede0;border-radius:6px">flow.training</span>
+        <span style="padding:7px 13px;color:#5a4a30">flow.recommend</span>
+        <span style="padding:7px 13px;color:#5a4a30">overview</span>
+        <span style="padding:7px 13px;color:#5a4a30">playground</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button style="background:rgba(255,253,246,0.6);border:1px solid rgba(43,33,24,0.15);padding:6px 10px;border-radius:6px;font-family:inherit;font-size:11px;color:#2b2118">☼</button>
+        <button style="background:#d68d56;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:700">💬 ask</button>
+      </div>
+    </div>
+    <div style="height:160px;background:#f4ede0;background-image:linear-gradient(rgba(43,33,24,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(43,33,24,0.04) 1px,transparent 1px);background-size:24px 24px;position:relative">
+      <div style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,253,246,0.85);backdrop-filter:blur(12px);border:1px solid rgba(43,33,24,0.12);border-radius:100px;padding:6px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px -12px rgba(214,141,86,0.4);font-family:'JetBrains Mono',monospace;font-size:11px">
+        <button style="background:#2b2118;color:#f4ede0;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:12px">▶</button>
+        <button style="background:transparent;border:none;color:#5a4a30;padding:4px 8px;font-family:inherit;cursor:pointer">⏭</button>
+        <button style="background:transparent;border:none;color:#5a4a30;padding:4px 8px;font-family:inherit;cursor:pointer">⟲</button>
+        <span style="width:1px;height:16px;background:rgba(43,33,24,0.15)"></span>
+        <span style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:9px;color:#8a7355">speed</span>
+          <span style="display:inline-block;width:70px;height:3px;background:rgba(43,33,24,0.1);border-radius:100px;position:relative">
+            <span style="position:absolute;left:0;top:0;width:50%;height:100%;background:#d68d56;border-radius:100px"></span>
+            <span style="position:absolute;left:50%;top:-3px;width:9px;height:9px;background:#d68d56;border-radius:50%;transform:translateX(-50%)"></span>
+          </span>
+          <span style="font-weight:700;color:#2b2118">1×</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pros-cons" style="margin-top:18px">
+  <div class="pros">
+    <h4>A · Two-tier ⭐</h4>
+    <ul>
+      <li>Row 2 chỉ hiện ở flow tab → tab Overview/Playground topbar gọn lại</li>
+      <li>Có chỗ cho status (12 nodes · 14 edges · ready)</li>
+      <li>Hierarchy rõ: navigation vs tool</li>
+      <li>Hơi tốn 36–40px vertical so với 1 row</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>B · Single row segmented</h4>
+    <ul>
+      <li>Toàn bộ control gom vào 1 segmented control "Linear-style"</li>
+      <li>Tabs xuống dòng riêng → đường gạch chân underline rõ</li>
+      <li>Compact, modern</li>
+      <li>Trên width &lt;1280px vẫn có thể chật</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>C · Floating dock</h4>
+    <ul>
+      <li>Topbar gọn nhất</li>
+      <li>Floating pill dưới canvas → Figma/dbdiagram vibe</li>
+      <li>Đẹp khi screenshot canvas (có dock = "đây là tool tương tác")</li>
+      <li>Dock che một phần edge dưới đáy → cần margin canvas</li>
+    </ul>
+  </div>
+</div>
+
+<div class="options" style="margin-top:24px">
+  <div class="option" data-choice="A" onclick="toggleSelect(this)"><div class="letter">A</div><div class="content"><h3>Two-tier (đề xuất)</h3><p>Row 1 nav, row 2 contextual toolbar</p></div></div>
+  <div class="option" data-choice="B" onclick="toggleSelect(this)"><div class="letter">B</div><div class="content"><h3>Single row segmented</h3><p>Compact, tabs gạch chân</p></div></div>
+  <div class="option" data-choice="C" onclick="toggleSelect(this)"><div class="letter">C</div><div class="content"><h3>Floating dock</h3><p>Pill nổi dưới canvas</p></div></div>
+</div>

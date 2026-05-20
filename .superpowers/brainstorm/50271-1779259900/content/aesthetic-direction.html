@@ -1,0 +1,71 @@
+<h2>Hướng thẩm mỹ nào hợp với M1.6 Visualizer?</h2>
+<p class="subtitle">Mỗi thẻ show preview của topbar + 1 stat card theo phong cách đó. Click để chọn (hoặc trả lời text "thích phần X của A và Y của B").</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="editorial" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f6f1e7;color:#2b2118;padding:20px;font-family:Georgia,'Times New Roman',serif;min-height:220px">
+      <div style="border-bottom:1px solid #c9b896;padding-bottom:10px;margin-bottom:16px">
+        <div style="font-size:10px;letter-spacing:2px;color:#8a7355;text-transform:uppercase">UIT · Capstone · LT26-AI002</div>
+        <div style="font-size:20px;font-weight:600;margin-top:6px;letter-spacing:-0.3px">M1.6 — Hybrid Recommender</div>
+        <div style="font-size:11px;color:#8a7355;font-style:italic;margin-top:2px">Tầng 3 trong pipeline 5-tầng</div>
+      </div>
+      <div style="background:#fff;border:1px solid #d6c8a8;padding:14px 16px;box-shadow:0 1px 0 #e6d9b8">
+        <div style="font-size:9px;color:#8a7355;letter-spacing:1.6px;text-transform:uppercase">Content-Based · TF-IDF</div>
+        <div style="font-size:30px;font-family:Georgia,serif;margin-top:4px;color:#1a1410">1 file</div>
+        <div style="font-size:11px;color:#5a4a30;margin-top:6px;line-height:1.5">sparse 10 000 × 50 000 — học từ tên + ingredient</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Editorial / Print-warm</h3>
+      <p>Nền giấy kem, serif heading, chia bảng kẻ chỉ mảnh. Cảm giác đọc một paper được trình bày đẹp. Hợp khi defense, hơi "academic".</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="dashboard" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:linear-gradient(135deg,#0a0e1a 0%,#0f1729 100%);color:#e2e8f0;padding:20px;font-family:'Inter',system-ui,sans-serif;min-height:220px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-20px;right:-20px;width:140px;height:140px;background:radial-gradient(circle,rgba(167,139,250,0.18),transparent 70%);pointer-events:none"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,0.15);padding-bottom:10px;margin-bottom:16px;position:relative">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 8px #22d3ee"></div>
+          <div style="font-size:13px;font-weight:600;letter-spacing:-0.2px">M1.6 · Hybrid Recommender</div>
+        </div>
+        <div style="font-size:10px;color:#64748b;font-family:monospace">v0.1.0</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.12);padding:14px 16px;border-radius:12px;backdrop-filter:blur(10px);position:relative">
+        <div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:1.5px;font-weight:500">TF-IDF · Content-Based</div>
+        <div style="font-size:32px;font-weight:700;background:linear-gradient(135deg,#a78bfa 0%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px;margin-top:2px">1 <span style="font-size:18px;font-weight:500">file</span></div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:4px">sparse 10k×50k · learns from name+ingredient</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Modern Dashboard / Linear-style</h3>
+      <p>Dark deep blue, gradient accent (cyan→violet), glass card có blur, glow nhẹ. Cảm giác AI/tech-product. Vẫn có light theme.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="technical" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fafafa;color:#0a0a0a;padding:20px;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;min-height:220px">
+      <div style="border-bottom:2px solid #0a0a0a;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline">
+        <div style="font-size:14px;font-weight:700;letter-spacing:-0.3px">m1.6/hybrid-ranker</div>
+        <div style="font-size:10px;color:#737373">v0.1 · 5d ago</div>
+      </div>
+      <div style="border:1.5px solid #0a0a0a;padding:14px 16px;background:#fff">
+        <div style="font-size:10px;text-transform:uppercase;color:#737373;letter-spacing:1.2px">tfidf.content_based</div>
+        <div style="font-size:28px;font-weight:700;margin-top:4px;letter-spacing:-1.5px">1<span style="color:#737373;font-size:15px;font-weight:400;margin-left:4px">file</span></div>
+        <div style="font-size:11px;color:#404040;margin-top:6px;line-height:1.5">→ sparse · 10000×50000<br>→ name + ingredient features</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Technical / Vercel-mono</h3>
+      <p>Mono font xuyên suốt, viền dày 2px đen, contrast cao, chỉ 1 accent. Cảm giác như docs.dev — sạch, code-first.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="section" style="margin-top:32px;padding:14px 18px;background:rgba(255,255,255,0.04);border-left:3px solid #22d3ee;border-radius:6px">
+  <div style="font-size:13px;line-height:1.6">
+    <strong>Lưu ý:</strong> 3 hướng đều giữ lại được toàn bộ chức năng plan đã chốt (4 tabs, side panel, math overlay, chat dock, animation). Khác nhau là <em>thẩm mỹ</em>, không phải kiến trúc. Nếu bạn muốn pha trộn ("topbar kiểu A nhưng card kiểu B"), cứ nói trong terminal.
+  </div>
+</div>

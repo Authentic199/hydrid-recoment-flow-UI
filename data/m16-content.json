@@ -1,0 +1,405 @@
+{
+  "T_RAW": {
+    "title": "RAW_recipes.csv",
+    "role": "Nguồn dữ liệu công thức nấu ăn (~10k món) từ Food.com.",
+    "files": [{ "path": "data/foodcom/RAW_recipes.csv", "lines": "—" }],
+    "learningMap": [
+      { "level": "Cấp 2.1", "title": "Pandas DataFrame cơ bản", "bullets": ["Load CSV bằng pd.read_csv", "Cột chính: id, name, ingredients, tags, nutrition", "Normalize text: lowercase + strip"] }
+    ],
+    "explain": "<p>Đây là <b>nguồn nguyên liệu</b> cho cả pipeline. Mỗi dòng = 1 công thức nấu ăn. Module Content-Based dùng <code>name + ingredients + tags</code> để build TF-IDF; module Embedding dùng cùng text đó để encode bằng Sentence-Transformer.</p><p><b>Ví dụ 1 row:</b> <code>id=137739, name=\"arriba baked winter squash mexican style\", ingredients=\"['winter squash', 'mexican seasoning'…]\", tags=\"['60-minutes-or-less', 'preparation']\"</code>.</p>",
+    "tips": ["Đừng tự .toarray() khi đọc — sẽ OOM với 10k×50k features."]
+  },
+
+  "T_TRAIN": {
+    "title": "interactions_train.csv",
+    "role": "Tập huấn luyện cho SVD CF — chứa (user_id, recipe_id, rating, date).",
+    "files": [{ "path": "data/foodcom/interactions_train.csv", "lines": "—" }],
+    "learningMap": [
+      { "level": "Cấp 5.1", "title": "Collaborative Filtering — ý tưởng", "bullets": ["User-Item rating matrix sparse", "Predict ô missing dựa trên user 'tương tự'", "Funk SVD học latent factors qua SGD"] }
+    ],
+    "explain": "<p>Tập <b>train</b> dùng để fit Funk SVD. <b>Tuyệt đối không tự train_test_split</b> — Food.com đã có 3 split chính thức (R5: data leakage, xem ISS-001).</p><p>Rating scale 1–5; SVD học factor user/item d=50 chiều, predict rating qua dot product.</p>",
+    "issues": [{ "id": "M1.6-ISS-001", "title": "Chưa có file split chính thức — đang chờ user download Kaggle", "severity": "high" }]
+  },
+
+  "T_VAL": {
+    "title": "interactions_validation.csv",
+    "role": "Tập validation — dùng grid search α tốt nhất, KHÔNG được peek test.",
+    "files": [{ "path": "data/foodcom/interactions_validation.csv", "lines": "—" }],
+    "learningMap": [
+      { "level": "Cấp 6.5", "title": "Train / Val / Test discipline", "bullets": ["Val để tune hyperparameter (α)", "Test chỉ chạm 1 lần ở cuối", "Tune trên test → inflate kết quả (R7)"] }
+    ],
+    "explain": "<p>Validation set xuất hiện <b>chỉ ở Bước 8 — alpha tuning</b>. Notebook <code>m1_6_alpha_tuning.ipynb</code> chạy α ∈ {0, 0.2, 0.4, 0.6, 0.8, 1.0}, plot NDCG@10 vs α, chọn đỉnh α* (kỳ vọng ≈ 0.4–0.6).</p>"
+  },
+
+  "T_TEST": {
+    "title": "interactions_test.csv 🔒",
+    "role": "Tập test — KHÓA, chỉ chạy đúng 1 lần ở Bước 9 final eval.",
+    "files": [{ "path": "data/foodcom/interactions_test.csv", "lines": "—" }],
+    "learningMap": [
+      { "level": "Cấp 6.5", "title": "Holdout test set", "bullets": ["Touch 1× duy nhất → kết quả unbiased", "Nếu test sớm → tự dối mình"] }
+    ],
+    "explain": "<p>Test set giống như <b>đề thi cuối kỳ</b>. Chạm vào nó để \"xem trước\" rồi chỉnh model = gian lận chính mình. Trong M1.6 chỉ <code>run_eval.py</code> đụng tới, sau khi α* đã chốt từ validation.</p>",
+    "tips": ["AC chính: NDCG@10(Hybrid) > NDCG@10(Popularity). Nếu fail → personalisation chưa đủ giá trị."]
+  },
+
+  "T_TFIDF": {
+    "title": "ContentBasedRecommender.fit — TF-IDF",
+    "role": "Học từ điển TF-IDF từ text recipe, build sparse matrix 10k × 50k features.",
+    "files": [{ "path": "backend/app/recommender/content_based_tfidf.py", "lines": "L33-57" }],
+    "learningMap": [
+      { "level": "Cấp 3.1", "title": "Bag of Words → TF-IDF", "bullets": ["TF = tần suất từ trong document", "IDF = log(N / df) — phạt từ phổ biến", "TF-IDF = TF × IDF (cao = từ riêng biệt)"] },
+      { "level": "Cấp 3.2", "title": "Sparse matrix vs dense", "bullets": ["10k×50k dense ≈ 4GB RAM", "scipy.sparse CSR chỉ ~30MB cho cùng data", "Hard rule: KHÔNG bao giờ .toarray() matrix lớn"] },
+      { "level": "Cấp 3.3", "title": "sklearn TfidfVectorizer", "bullets": ["min_df=2: bỏ từ chỉ xuất hiện ở 1 doc", "max_df=0.95: bỏ từ ở 95%+ doc (≈ stop words)", "ngram_range=(1,2): bao gồm bigrams như 'olive oil'"] }
+    ],
+    "params": [
+      { "key": "min_df", "value": "2", "note": "Loại từ quá hiếm (typo)" },
+      { "key": "max_df", "value": "0.95", "note": "Loại stop words tự động" },
+      { "key": "ngram_range", "value": "(1, 2)", "note": "Unigram + bigram" },
+      { "key": "max_features", "value": "50_000", "note": "Cap vocab để kiểm soát RAM" },
+      { "key": "strip_accents", "value": "unicode", "note": "Quan trọng cho VN: phở → pho" }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "def fit(self, recipe_texts: dict[int, str]) -> ContentBasedRecommender:\n    if not recipe_texts:\n        raise ValueError(\"recipe_texts cannot be empty\")\n    ids = list(recipe_texts.keys())\n    texts = [recipe_texts[rid] for rid in ids]\n    self._matrix = self._vectorizer.fit_transform(texts)\n    self._row_for_recipe = {rid: i for i, rid in enumerate(ids)}\n    return self"
+    },
+    "math": "tfidf",
+    "explain": "<p><b>Phép thuật chính:</b> Biến mỗi công thức thành 1 vector số. Thay vì coi tất cả từ ngang nhau, TF-IDF <b>nhấn mạnh từ riêng biệt</b> (như \"quế\", \"hồi\") và <b>giảm từ phổ biến</b> (\"và\", \"thêm\").</p><p><b>Analogy:</b> Hình dung mỗi recipe là 1 cái túi từ; TF-IDF cân lại trọng lượng các từ → ai mang \"quế\" thì túi nặng về phía đó, ai mang \"và\" thì gần như không nặng thêm.</p>",
+    "tips": ["Sau .fit, gọi .user_vector(liked_ids) để build vector profile của user (mean của các row TF-IDF)."]
+  },
+
+  "T_TFIDFPKL": {
+    "title": "tfidf_vectorizer.pkl",
+    "role": "Artifact serialize — load lại lúc serve thay vì re-fit (≈30 giây cho 10k recipe).",
+    "files": [{ "path": "backend/models/tfidf_vectorizer.pkl", "lines": "—" }],
+    "learningMap": [
+      { "level": "Cấp 7.3", "title": "Train offline, serve online", "bullets": ["Hot path không re-fit (R3 latency)", "pickle/joblib + version control artifact", "Gitignore /models/ — push artefact qua release pipeline"] }
+    ],
+    "explain": "<p>File <code>.pkl</code> giữ lại 2 thứ: (1) <code>TfidfVectorizer</code> đã học từ điển, và (2) sparse matrix 10k×50k. Lúc FastAPI khởi động → unpickle 1 lần → giữ singleton trong memory cho mọi request về sau.</p>",
+    "tips": ["Đừng commit pkl vào git — nặng và ko diff được. Dùng GitHub Releases / S3."]
+  },
+
+  "T_EMBED": {
+    "title": "compute_recipe_embeddings — MiniLM",
+    "role": "Encode toàn bộ recipe thành vector dày 384 chiều, L2-normalised.",
+    "files": [{ "path": "backend/app/recommender/sentence_transformer_embedder.py", "lines": "L26-50" }],
+    "learningMap": [
+      { "level": "Cấp 4.1", "title": "Word embedding → Sentence embedding", "bullets": ["Word2Vec/GloVe: mỗi từ 1 vector", "BERT/SBERT: cả câu thành 1 vector ngữ nghĩa", "Cùng nghĩa → vector gần nhau (cosine cao)"] },
+      { "level": "Cấp 4.2", "title": "paraphrase-multilingual-MiniLM-L12-v2", "bullets": ["120MB · dim 384 · 50+ ngôn ngữ (có VN)", "Phù hợp tài nguyên capstone (no GPU)", "normalize_embeddings=True → cosine = dot product"] }
+    ],
+    "params": [
+      { "key": "model", "value": "paraphrase-multilingual-MiniLM-L12-v2", "note": "Lock theo Plan Task 4" },
+      { "key": "dim", "value": "384", "note": "Hằng số EMBEDDING_DIM" },
+      { "key": "normalize_embeddings", "value": "True", "note": "Cho phép cosine = dot (rẻ hơn)" },
+      { "key": "batch_size", "value": "256", "note": "Trade-off RAM / tốc độ" }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "model = SentenceTransformer(model_name)\nmatrix = model.encode(\n    texts,\n    batch_size=batch_size,\n    normalize_embeddings=True,\n    show_progress_bar=False,\n    convert_to_numpy=True,\n)\nmatrix = np.asarray(matrix, dtype=np.float32)\nreturn dict(zip(ids, matrix, strict=True))"
+    },
+    "math": "embedding",
+    "explain": "<p>TF-IDF chỉ thấy <b>chữ trùng nhau</b> — \"phở bò\" vs \"bún bò\" giống nhau ở từ \"bò\" thôi. Embedding <b>thấy ngữ nghĩa</b> — model học rằng \"phở\" và \"bún\" cùng họ \"món nước Việt\", nên 2 vector gần nhau hơn dù chỉ chia sẻ 1 từ.</p><p><b>L2-normalized</b> nghĩa là độ dài mỗi vector = 1 → khi tính cosine ta chỉ cần <code>dot(a, b)</code> (1 phép nhân + tổng), không cần chia chuẩn → nhanh hơn khoảng 2×.</p>",
+    "tips": ["Encode offline ~1–2 phút cho 10k recipe trên CPU; KHÔNG bao giờ encode trong hot path."]
+  },
+
+  "T_MIGRATE": {
+    "title": "alembic — 0002_recipe_embeddings",
+    "role": "Migration tạo bảng pgvector + HNSW index để truy vấn nearest neighbour < 5ms.",
+    "files": [{ "path": "backend/alembic/versions/0002_recipe_embeddings.py", "lines": "—" }],
+    "learningMap": [
+      { "level": "Cấp 4.3", "title": "pgvector + HNSW", "bullets": ["pgvector: kiểu vector(384) trong Postgres", "HNSW: graph index, query top-K ≈ O(log N)", "vector_cosine_ops: distance metric cosine"] }
+    ],
+    "code": {
+      "lang": "sql",
+      "body": "CREATE EXTENSION IF NOT EXISTS vector;\nCREATE TABLE recipe_embeddings (\n  recipe_id INT PRIMARY KEY,\n  embedding vector(384) NOT NULL\n);\nCREATE INDEX ON recipe_embeddings\n  USING hnsw (embedding vector_cosine_ops);"
+    },
+    "explain": "<p><b>HNSW</b> (Hierarchical Navigable Small World) là cấu trúc dữ liệu cho <b>approximate nearest neighbour</b>. Tưởng tượng 1 mạng xã hội nhiều tầng: tầng cao kết nối thưa (hub lớn), tầng thấp dày đặc. Query đi từ cao xuống thấp, mỗi bước chọn neighbour gần nhất → tới đúng vùng câu trả lời rất nhanh.</p>",
+    "issues": [{ "id": "M1.6-ISS-003", "title": "Migration chưa apply — đang dùng InMemoryEmbeddingStore", "severity": "medium" }]
+  },
+
+  "T_UPSERT": {
+    "title": "upsert_to_pgvector",
+    "role": "Bulk INSERT … ON CONFLICT DO UPDATE — đẩy 10k vector lên Postgres.",
+    "files": [{ "path": "backend/app/recommender/sentence_transformer_embedder.py", "lines": "L53-75" }],
+    "learningMap": [
+      { "level": "Cấp 4.3", "title": "pgvector upsert pattern", "bullets": ["CAST(:vec AS vector) — pass list[float]", "ON CONFLICT (recipe_id) DO UPDATE — idempotent re-run", "session.commit() 1 lần ở cuối → atomic"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "sql = text(\n    \"INSERT INTO recipe_embeddings (recipe_id, embedding) \"\n    \"VALUES (:rid, CAST(:vec AS vector)) \"\n    \"ON CONFLICT (recipe_id) DO UPDATE SET embedding = EXCLUDED.embedding\"\n)\nwith session_factory() as s:\n    for rid, vec in embeddings.items():\n        s.execute(sql, {\"rid\": rid, \"vec\": vec.tolist()})\n    s.commit()"
+    },
+    "explain": "<p><b>Upsert</b> = update if exists, else insert. Cho phép chạy migration nhiều lần (re-train) mà không bị duplicate. <code>EXCLUDED</code> trong Postgres = row vừa cố insert nhưng bị conflict.</p>"
+  },
+
+  "T_PGV": {
+    "title": "Bảng recipe_embeddings + HNSW",
+    "role": "Sink cuối cùng của embedding path. Hot path query top-K qua chỉ mục HNSW.",
+    "files": [{ "path": "backend/app/recommender/embedding_store.py", "lines": "L85-140 (PgVectorEmbeddingStore)" }],
+    "learningMap": [
+      { "level": "Cấp 4.3", "title": "Cosine query trong pgvector", "bullets": ["Toán tử <=> trả cosine distance ∈ [0,2]", "1 - distance = cosine similarity", "ORDER BY embedding <=> query::vector LIMIT 10"] },
+      { "level": "Cấp 7.2", "title": "EmbeddingStore Protocol", "bullets": ["dim, has, get, cosine — 4 method tối thiểu", "InMem + PgVector cùng implement → swap không đổi caller"] }
+    ],
+    "code": {
+      "lang": "sql",
+      "body": "SELECT 1 - (embedding <=> CAST(:q AS vector)) AS cosine\nFROM recipe_embeddings\nWHERE recipe_id = :rid;"
+    },
+    "explain": "<p>Đây là <b>điểm uốn quan trọng</b> giữa 2 backend. Khi pgvector chưa sẵn (M1.2 chưa ship migration) → InMemoryEmbeddingStore (numpy dict). Khi sẵn → switch sang PgVectorEmbeddingStore. <b>HybridRanker không đổi 1 dòng</b> nhờ Protocol.</p>"
+  },
+
+  "T_SVD": {
+    "title": "SVDRecommender.fit — Funk SVD",
+    "role": "Train Funk SVD trên (user, recipe, rating) — học latent factor d=50 cho user và item.",
+    "files": [{ "path": "backend/app/recommender/svd_collab_filter.py", "lines": "L31-63" }],
+    "learningMap": [
+      { "level": "Cấp 5.2", "title": "Mathematical SVD vs Funk SVD", "bullets": ["Math SVD: A = UΣVᵀ, đòi hỏi A đầy đủ — KHÔNG dùng được", "Funk SVD: học p_u, q_i bằng SGD, chỉ dùng ô đã rate", "Tên 'SVD' là lịch sử (Netflix Prize 2006)"] },
+      { "level": "Cấp 5.4", "title": "scikit-surprise SVD", "bullets": ["n_factors=50 — chiều latent factor", "lr_all=0.005, reg_all=0.02 — SGD step + L2", "n_epochs=20 — vừa đủ tránh overfit"] }
+    ],
+    "params": [
+      { "key": "n_factors", "value": "50", "note": "Số chiều latent (d). 20–200 thường ổn." },
+      { "key": "n_epochs", "value": "20", "note": "Số lần đi qua dataset" },
+      { "key": "lr_all", "value": "0.005", "note": "Learning rate SGD" },
+      { "key": "reg_all", "value": "0.02", "note": "L2 regularization" },
+      { "key": "random_state", "value": "42", "note": "Reproducibility" }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "from surprise import Dataset, Reader, SVD\n\ndf = pd.DataFrame(rows, columns=[\"user\", \"item\", \"rating\"])\nreader = Reader(rating_scale=(0.0, 5.0))\nds = Dataset.load_from_df(df[[\"user\", \"item\", \"rating\"]], reader)\ntrainset = ds.build_full_trainset()\nself._algo.fit(trainset)\nself._fitted = True"
+    },
+    "math": "svd",
+    "explain": "<p><b>Idea cốt lõi:</b> Mỗi user u được biểu diễn bằng vector <code>p_u ∈ ℝ⁵⁰</code>, mỗi recipe i bằng <code>q_i ∈ ℝ⁵⁰</code>. Predicted rating = <code>p_u · q_i + bias</code>. SGD update để minimise <code>(rating - prediction)² + λ‖p‖² + λ‖q‖²</code>.</p><p><b>Analogy:</b> 50 chiều giống 50 \"đặc tính ẩn\" mà model tự khám phá: có thể 1 chiều là \"độ cay\", 1 chiều là \"có thịt/chay\", 1 chiều là \"khó/dễ làm\"… Model không gắn nhãn — nó tự học từ pattern rating.</p>",
+    "tips": ["Train ~5–10 phút cho 100k ratings trên CPU. Pickle ~30–60MB. Nhớ save() — đừng train lại trong API."]
+  },
+
+  "T_SVDPKL": {
+    "title": "svd_model.pkl",
+    "role": "Artifact pickle của Funk SVD đã train xong.",
+    "files": [{ "path": "backend/models/svd_model.pkl", "lines": "—" }],
+    "learningMap": [
+      { "level": "Cấp 7.3", "title": "Lazy load + singleton", "bullets": ["Boot: SVDRecommender.load(path) 1 lần", "Hot path: chỉ gọi .predict(uid, iid) — O(d)", "predict trả rating ∈ [0,5]; ranker chia 5 → [0,1] để blend với CB"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "@classmethod\ndef load(cls, path: str | Path) -> SVDRecommender:\n    with open(path, \"rb\") as f:\n        algo = pickle.load(f)\n    inst = cls.__new__(cls)\n    inst._algo = algo\n    inst._fitted = True\n    return inst"
+    },
+    "explain": "<p>Pickle giữ lại object <code>surprise.SVD</code> đã fit (matrix p_u, q_i, biases). Không cần re-train.</p>",
+    "tips": ["Pickle có rủi ro security khi load từ source không tin tưởng. M1.6 chỉ load từ file mình tự build → OK."]
+  },
+
+  "T_ALPHA": {
+    "title": "Alpha tuning (notebook)",
+    "role": "Grid α ∈ {0, 0.2, 0.4, 0.6, 0.8, 1.0}, plot NDCG@10 vs α trên VALIDATION.",
+    "files": [{ "path": "notebooks/m1_6_alpha_tuning.ipynb", "lines": "(chưa tạo)" }],
+    "learningMap": [
+      { "level": "Cấp 6.5", "title": "Hyperparameter tuning", "bullets": ["Tune trên val, không peek test", "α=0 → CB only · α=1 → CF only", "α* kỳ vọng ≈ 0.4–0.6 (cân bằng)"] }
+    ],
+    "math": "alpha",
+    "explain": "<p>α là <b>nút vặn</b> giữa 2 thế giới: ngữ nghĩa nội dung (CB) vs hành vi cộng đồng (CF).</p><ul><li><b>α=0:</b> chỉ tin nội dung — món giống món bạn từng thích</li><li><b>α=1:</b> chỉ tin pattern user — món mà người \"giống bạn\" thích</li><li><b>α≈0.5:</b> trung dung — thường thắng cả 2 đầu</li></ul><p>Plot NDCG@10 vs α là 1 đường cong; chọn đỉnh.</p>",
+    "issues": [{ "id": "M1.6-ISS-001", "title": "Cần validation split để chạy tuning", "severity": "high" }]
+  },
+
+  "T_EVAL": {
+    "title": "run_eval.py — final eval",
+    "role": "Chạy 6 model trên TEST, sinh báo cáo NDCG@K, Precision@K, Recall@K.",
+    "files": [
+      { "path": "backend/app/eval/ndcg_precision_recall.py", "lines": "L19-60" },
+      { "path": "backend/app/eval/popularity_baseline.py", "lines": "L20-52" }
+    ],
+    "learningMap": [
+      { "level": "Cấp 6.1", "title": "Ranking metrics", "bullets": ["Precision@K = |relevant ∩ topK| / K", "Recall@K = |relevant ∩ topK| / |relevant|", "NDCG@K cộng thêm penalty theo vị trí (log2(i+1))"] },
+      { "level": "Cấp 6.2", "title": "NDCG worked example", "bullets": ["DCG = Σ rel_i / log2(i+1)", "IDCG = DCG nếu sort relevances giảm dần", "NDCG = DCG / IDCG ∈ [0,1]"] },
+      { "level": "Cấp 6.4", "title": "Popularity baseline", "bullets": ["score = avg_rating × log1p(count)", "Hybrid phải vượt — nếu không, personalisation vô nghĩa"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "def ndcg_at_k(relevances: Sequence[float], k: int) -> float:\n    if k <= 0 or not relevances:\n        return 0.0\n    ideal = sorted(relevances, reverse=True)\n    idcg = dcg_at_k(ideal, k)\n    if idcg == 0.0:\n        return 0.0\n    return dcg_at_k(relevances, k) / idcg"
+    },
+    "math": "ndcg",
+    "explain": "<p><b>Tại sao cần NDCG?</b> Precision không phân biệt thứ tự — top-1 sai vs top-10 sai bị phạt như nhau. NDCG <b>phạt nặng các sai lầm ở top</b> (chia <code>log2(i+1)</code>) → đúng tinh thần \"đầu danh sách phải tốt nhất\".</p><p>Worked example: ranking <code>[rel=5, rel=2, rel=4]</code> → DCG = 5 + 2/log2(3) + 4/log2(4) ≈ 5 + 1.262 + 2 = 8.262. IDCG (sort) = [5,4,2] → 5 + 4/1.585 + 2/2 = 5 + 2.524 + 1 = 8.524. NDCG = 8.262/8.524 ≈ <span class=\"highlight\">0.969</span>.</p>",
+    "tips": ["Test pure-math không cần ML deps → chạy được ngay (test_eval_metrics.py)."]
+  },
+
+  "T_REPORT": {
+    "title": "eval-{date}-m1.6.md",
+    "role": "Báo cáo eval cuối cùng — quyết định AC pass/fail của M1.6.",
+    "files": [{ "path": "plans/reports/eval-*-m1.6-hybrid-recommender.md", "lines": "(sẽ sinh)" }],
+    "learningMap": [
+      { "level": "Cấp 6.4", "title": "Acceptance Criteria M1.6", "bullets": ["NDCG@10(Hybrid) > NDCG@10(Popularity)", "Coverage ≥ 80% test users", "Latency p95 < 500ms (đo ở M1.7)"] }
+    ],
+    "explain": "<p>Báo cáo gồm 6 dòng (Random / Popularity / CB-TFIDF / CB-Embed / SVD / Hybrid α*) × 4 cột (NDCG@10, P@10, R@10, Coverage). Pass = Hybrid > Popularity ở NDCG@10.</p>"
+  },
+
+  "R_TFIDF": {
+    "title": "Boot · Load tfidf.pkl",
+    "role": "Unpickle ContentBasedRecommender vào singleton lúc FastAPI start.",
+    "files": [{ "path": "backend/app/recommender/content_based_tfidf.py", "lines": "—" }],
+    "learningMap": [
+      { "level": "Cấp 7.3", "title": "Singleton pattern trong FastAPI", "bullets": ["Load 1 lần ở @app.on_event(\"startup\")", "Inject qua Depends() — không tạo mới mỗi request"] }
+    ],
+    "explain": "<p>Lúc app start, đọc <code>tfidf_vectorizer.pkl</code> 1 lần (~30 giây) → giữ trong RAM. Mọi request về sau dùng cùng object.</p>"
+  },
+
+  "R_SVD": {
+    "title": "Boot · Load svd.pkl",
+    "role": "Unpickle Funk SVD model.",
+    "files": [{ "path": "backend/app/recommender/svd_collab_filter.py", "lines": "L88-95" }],
+    "learningMap": [
+      { "level": "Cấp 7.3", "title": "Lazy import optional dep", "bullets": ["scikit-surprise là [ml] extra", "Lazy import bên trong fit/predict — không crash khi pure-math test"] }
+    ],
+    "explain": "<p><code>SVDRecommender.load(path)</code> khôi phục state qua pickle. <code>is_fitted</code> được set True bypass <code>__init__</code>.</p>"
+  },
+
+  "R_EMBSTORE": {
+    "title": "Boot · EmbeddingStore",
+    "role": "Khởi tạo InMemory hoặc PgVector backend, tùy môi trường.",
+    "files": [{ "path": "backend/app/recommender/embedding_store.py", "lines": "L41-83 (InMemory) · L85-140 (PgVector)" }],
+    "learningMap": [
+      { "level": "Cấp 7.2", "title": "Protocol = duck typing có type-check", "bullets": ["@runtime_checkable cho phép isinstance check", "Caller code chỉ thấy interface"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "@runtime_checkable\nclass EmbeddingStore(Protocol):\n    @property\n    def dim(self) -> int: ...\n    def has(self, recipe_id: int) -> bool: ...\n    def get(self, recipe_id: int) -> NDArray[np.float32]: ...\n    def cosine(self, query_vec, recipe_id: int) -> float: ..."
+    },
+    "explain": "<p>Lúc dev local (chưa pgvector) → <code>InMemoryEmbeddingStore(vectors=load_npz())</code>. Khi deploy lên Render với Postgres → <code>PgVectorEmbeddingStore(session_factory)</code>. Same caller, same code path.</p>"
+  },
+
+  "R_RANKER": {
+    "title": "Boot · HybridRanker(α*)",
+    "role": "Construct ranker singleton với α* đã chốt từ tuning.",
+    "files": [{ "path": "backend/app/recommender/hybrid_ranker.py", "lines": "L33-48" }],
+    "learningMap": [
+      { "level": "Cấp 7.2", "title": "Output contract locked", "bullets": ["rank() → list[tuple[recipe_id, score, explanation_dict]]", "M1.7 dependency — đổi shape = breaking change"] }
+    ],
+    "params": [
+      { "key": "alpha", "value": "α* (từ tuning)", "note": "Trọng số CF (vs CB)" },
+      { "key": "cold_start_threshold", "value": "20", "note": "User có < 20 ratings → cold branch" }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "def __init__(\n    self,\n    cb: ContentBasedRecommender,\n    svd: SVDRecommender | None = None,\n    *,\n    alpha: float = 0.5,\n    cold_start_threshold: int = 20,\n) -> None:\n    if not 0.0 <= alpha <= 1.0:\n        raise ValueError(f\"alpha must be in [0, 1], got {alpha}\")\n    self._cb = cb\n    self._svd = svd\n    self._alpha = alpha\n    self._cold_start_threshold = cold_start_threshold"
+    },
+    "explain": "<p>Ranker giữ reference tới CB (bắt buộc) + SVD (optional, có thể None khi mới deploy). α và threshold lock luôn lúc construct → không đổi giữa request.</p>"
+  },
+
+  "R_API": {
+    "title": "Per request · POST /recommendations",
+    "role": "Endpoint M1.7 nhận request, trả top-K recipe đã rank.",
+    "files": [{ "path": "backend/app/api/recommendations.py", "lines": "(M1.7 — chưa thuộc M1.6)" }],
+    "learningMap": [
+      { "level": "Cấp 7.4", "title": "FastAPI request/response", "bullets": ["Pydantic schema validate input", "Response model strip internal fields (PII)", "Async để I/O không block event loop"] }
+    ],
+    "explain": "<p>API surface là <b>scope của M1.7</b>, M1.6 chỉ cung cấp ranker. Request body điển hình: <code>{user_id, meal_slot, constraints}</code>. Response: <code>{recipes: [{recipe_id, score, explanation}, …]}</code>.</p>"
+  },
+
+  "R_FILTER": {
+    "title": "M1.4 · allergen_hard_filter",
+    "role": "HARD FILTER 100% — drop mọi recipe chứa allergen của user. KHÔNG bao giờ là re-rank signal.",
+    "files": [{ "path": "backend/app/filters/allergen_hard_filter.py", "lines": "(M1.4)" }],
+    "learningMap": [
+      { "level": "Cấp 7.1", "title": "Hard vs soft constraint", "bullets": ["Hard = pass/fail (allergen)", "Soft = re-rank weight (preference)", "Allergen sai = nguy hiểm tính mạng → tuyệt đối hard"] }
+    ],
+    "explain": "<p><b>Hard rule #1 trong CLAUDE.md:</b> Allergen filter là HARD — mọi candidate dính allergen <b>bị loại trước khi ranker thấy</b>. Không có chuyện \"score thấp xuống cuối list\" — phải <b>biến mất</b>.</p>",
+    "tips": ["CI có test gate cho safety: allergen test fail → block PR."]
+  },
+
+  "R_CSP": {
+    "title": "M1.5 · CSP/LP feasibility",
+    "role": "Lọc recipe đáp ứng nutrient budget, cap candidates ≤ 500 (R3 latency).",
+    "files": [{ "path": "backend/app/optim/csp_feasibility.py", "lines": "(M1.5)" }],
+    "learningMap": [
+      { "level": "Cấp 7.1", "title": "OR-Tools CP-SAT + LP", "bullets": ["CSP cho ràng buộc rời rạc", "LP cho budget tuyến tính (kcal, protein, carb)", "Cap top-N để giữ p95 latency"] }
+    ],
+    "explain": "<p>Sau khi loại allergen, M1.5 lọc tiếp theo <b>khả thi nutrient</b> (vd. user 1800 kcal/day → recipe quá kcal sẽ rớt). Cap 500 vì ranker sau đó tính cosine + SVD predict cho từng candidate.</p>"
+  },
+
+  "R_LIKED": {
+    "title": "liked_recipes_for_user",
+    "role": "Filter ratings ≥ 4★ của user — input cho cb.user_vector.",
+    "files": [{ "path": "backend/app/recommender/user_embedding_builder.py", "lines": "L21-27" }],
+    "learningMap": [
+      { "level": "Cấp 3.4", "title": "User profile vector", "bullets": ["Mean của TF-IDF rows các recipe liked", "Bỏ rating thấp (sở thích tiêu cực = noise)", "Threshold 4★ — config được"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "LIKED_RATING_THRESHOLD: float = 4.0\n\ndef liked_recipes_for_user(\n    user_id: int,\n    ratings: Iterable[tuple[int, int, float]],\n    threshold: float = LIKED_RATING_THRESHOLD,\n) -> list[int]:\n    return [rid for uid, rid, r in ratings if uid == user_id and r >= threshold]"
+    },
+    "explain": "<p>Lọc <b>chỉ những món user thực sự thích</b> (≥ 4★). 1★, 2★ là tiêu cực → đưa vào sẽ kéo profile vector lệch sai hướng.</p>"
+  },
+
+  "R_DEC": {
+    "title": "🔀 Branch decision · cold vs hybrid",
+    "role": "Quyết định nhánh: cold (CB-only) hay hybrid (CF + CB).",
+    "files": [{ "path": "backend/app/recommender/hybrid_ranker.py", "lines": "L73-85" }],
+    "learningMap": [
+      { "level": "Cấp 5.3", "title": "Cold-start problem", "bullets": ["User mới chưa có lịch sử → CF không predict được", "Fallback CB hoặc popularity", "Threshold 20 ratings = sweet spot kinh nghiệm"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "is_cold = (\n    n_user_ratings < self._cold_start_threshold\n    or self._svd is None\n    or not self._svd.is_fitted\n    or not liked\n)\n\nuser_vec = self._cb.user_vector(liked) if liked else None\n\nif is_cold or user_vec is None:\n    return self._rank_cold(...)\nreturn self._rank_hybrid(...)"
+    },
+    "explain": "<p>4 điều kiện AND-OR tạo flag <code>is_cold</code>:</p><ol><li><code>n_user_ratings &lt; 20</code> — chưa đủ dữ liệu</li><li><code>svd is None</code> — model SVD chưa train</li><li><code>not svd.is_fitted</code> — load fail</li><li><code>not liked</code> — không có món nào ≥ 4★</li></ol><p>Bất cứ điều nào → <b>cold branch</b>. Không thì hybrid.</p>"
+  },
+
+  "R_COLD": {
+    "title": "❄ Cold branch (CB-only)",
+    "role": "Score = cosine(user_vec, candidate) — chỉ dùng nội dung TF-IDF.",
+    "files": [{ "path": "backend/app/recommender/hybrid_ranker.py", "lines": "L87-125" }],
+    "learningMap": [
+      { "level": "Cấp 5.3", "title": "Cold-start fallback", "bullets": ["CB không cần lịch sử cộng đồng", "Vẫn cần ≥ 1 món liked để build user_vec", "Reason tag: cb_only / insufficient_ratings / no_history"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "if user_vec is None:\n    return [(rid, 0.0, {\"mode\": \"cold\", \"reason_tags\": [\"no_history\"]}) for rid in candidate_recipe_ids[:top_k]]\n\ncb_scores = self._cb.score(user_vec, candidate_recipe_ids)\nranked = sorted(cb_scores.items(), key=lambda kv: (-kv[1], kv[0]))[:top_k]"
+    },
+    "explain": "<p>Khi user mới (chưa rate gì) → trả score 0.0 với <code>reason=\"no_history\"</code> → <b>M1.7 chịu trách nhiệm fallback popularity</b> (HybridRanker không tự gọi vì popularity không thuộc Tầng 3 contract).</p>"
+  },
+
+  "R_HYBRID": {
+    "title": "🔥 Hybrid branch — α blender",
+    "role": "Score = α · (cf_pred / 5) + (1-α) · cb_cosine — kết hợp 2 tín hiệu.",
+    "files": [{ "path": "backend/app/recommender/hybrid_ranker.py", "lines": "L127-156" }],
+    "learningMap": [
+      { "level": "Cấp 7.2", "title": "Linear blending", "bullets": ["CF predict ∈ [0,5] → /5 normalize về [0,1]", "CB cosine ∈ [-1,1] thực tế thường [0,1]", "α=0.5 → cân bằng; α biên → 1 nguồn áp đảo"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "for rid in candidate_recipe_ids:\n    cb = float(cb_scores.get(rid, 0.0))\n    cf = self._svd.predict(user_id, rid)\n    cf_norm = cf / 5.0\n    score = self._alpha * cf_norm + (1.0 - self._alpha) * cb\n    scored.append((rid, score, {\n        \"cb_score\": cb, \"cf_score\": cf,\n        \"mode\": \"hybrid\",\n        \"reason_tags\": _explain_tags(cb, cf_norm, self._alpha),\n    }))\nscored.sort(key=lambda x: (-x[1], x[0]))\nreturn scored[:top_k]"
+    },
+    "math": "hybrid",
+    "explain": "<p><b>Linear blender</b> đơn giản nhưng hiệu quả. Lý do <code>cf / 5</code> để 2 thành phần cùng range [0,1] → α có ý nghĩa thật sự là weight (50-50, 30-70…).</p><p><b>Tie-break:</b> sort key <code>(-score, recipe_id)</code> — score giảm, ID tăng → deterministic.</p>"
+  },
+
+  "R_EXPLAIN": {
+    "title": "🏷 _explain_tags",
+    "role": "Sinh tag giải thích vì sao recipe được chọn (similar_to_liked, balanced, …).",
+    "files": [{ "path": "backend/app/recommender/hybrid_ranker.py", "lines": "L159-171" }],
+    "learningMap": [
+      { "level": "Cấp 7.2", "title": "Explanation tags", "bullets": ["cb ≥ 0.5 → similar_to_liked", "cf_norm ≥ 0.8 → predicted_high_rating", "α-zone → content_dominant / balanced / collaborative_dominant"] }
+    ],
+    "code": {
+      "lang": "python",
+      "body": "def _explain_tags(cb: float, cf_norm: float, alpha: float) -> list[str]:\n    tags: list[str] = []\n    if cb >= 0.5:\n        tags.append(\"similar_to_liked\")\n    if cf_norm >= 0.8:\n        tags.append(\"predicted_high_rating\")\n    if alpha < 0.3:\n        tags.append(\"content_dominant\")\n    elif alpha > 0.7:\n        tags.append(\"collaborative_dominant\")\n    else:\n        tags.append(\"balanced\")\n    return tags"
+    },
+    "explain": "<p>Tags này đi vào field <code>explanation.reason_tags</code> trả về M1.7 → frontend hiển thị \"Vì bạn thích món tương tự\" / \"Người dùng giống bạn cho điểm cao\". <b>Phase 2 sẽ thay bằng LLM RAG</b> sinh câu giải thích tiếng Việt tự nhiên hơn.</p>"
+  },
+
+  "R_RETURN": {
+    "title": "📤 Return list[(id, score, expl)]",
+    "role": "Output contract locked cho M1.7 — list[tuple[int, float, dict]].",
+    "files": [{ "path": "backend/app/recommender/hybrid_ranker.py", "lines": "L54-66" }],
+    "learningMap": [
+      { "level": "Cấp 7.2", "title": "Stable contract", "bullets": ["Top_k (default 10)", "Sort desc theo score", "Tie-break theo recipe_id (deterministic)"] }
+    ],
+    "explain": "<p>Format chốt cứng — M1.7 hydrate thêm tên, hình, dinh dưỡng từ DB. M1.6 <b>không trả tên hay hình</b> — đó là việc của tầng API.</p>",
+    "tips": ["Empty candidates → trả [], không raise. Top_k ≤ 0 → trả []. Đó là contract test trong test_hybrid_ranker.py."]
+  },
+
+  "R_TOPK": {
+    "title": "→ M1.7 API · top-K output",
+    "role": "Visual placeholder cho boundary giữa M1.6 (training) và M1.7 (online API).",
+    "files": [{ "path": "backend/app/api/v1/recommendations.py", "lines": "M1.7" }],
+    "learningMap": [
+      { "level": "Cấp 7.3", "title": "Boundary M1.6 ↔ M1.7", "bullets": ["M1.6 deliverable: 3 artifact (tfidf.pkl, svd.pkl, recipe_embeddings) + α* + eval report", "M1.7 consume artifact qua HybridRanker singleton, expose POST /recommendations", "Top-K cuối cùng được trả về cho frontend M1.4 plan"] }
+    ],
+    "explain": "<p><b>Node placeholder:</b> M1.6 dừng ở việc xuất artifact + tune α*. Việc <i>thực sự</i> trả top-K xảy ra trong M1.7 hot path (xem flow.recommend → <code>R_RETURN</code>). Node này có mặt ở training graph chỉ để minh hoạ <b>điểm chuyển giao</b>.</p>",
+    "tips": ["Khi defense: đây là chỗ nói \"M1.6 done — artifact ready, α* = 0.4 (giả sử). M1.7 pick up từ đây\"."]
+  }
+}

@@ -1,0 +1,138 @@
+<h2>Canvas flow — chọn cách xử lý subgraph + edge + token</h2>
+<p class="subtitle">Cùng 1 đoạn Training flow (Recipes → TF-IDF → CB Score, group "INPUT" và group "CB"). Khác biệt nằm ở: cách bao group, kiểu edge, và animation token.</p>
+
+<div class="split">
+
+  <div class="mockup">
+    <div class="mockup-header">A · Calm grid — group là vùng tint, edge hairline, token chấm warm</div>
+    <div class="mockup-body" style="padding:0">
+      <div style="background:#f4ede0;background-image:linear-gradient(rgba(43,33,24,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(43,33,24,0.04) 1px,transparent 1px),radial-gradient(ellipse at top right,rgba(214,141,86,0.06),transparent 60%);background-size:24px 24px,24px 24px,auto;padding:24px;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118;min-height:340px">
+        <svg viewBox="0 0 700 280" style="width:100%;max-width:680px;display:block;margin:0 auto">
+          <defs>
+            <marker id="A-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a7355"/></marker>
+          </defs>
+
+          <rect x="20" y="50" width="180" height="180" rx="14" fill="rgba(109,181,255,0.07)"/>
+          <text x="32" y="72" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a7a9a" letter-spacing="1.4">— INPUT</text>
+
+          <rect x="240" y="50" width="440" height="180" rx="14" fill="rgba(122,165,140,0.07)"/>
+          <text x="252" y="72" font-family="JetBrains Mono,monospace" font-size="9" fill="#3a6a4a" letter-spacing="1.4">— CB · CONTENT-BASED</text>
+
+          <path d="M 195 130 L 270 130" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#A-arr)"/>
+          <path d="M 480 130 L 555 130" stroke="#8a7355" stroke-width="1" fill="none" marker-end="url(#A-arr)"/>
+
+          <g>
+            <rect x="40" y="100" width="155" height="80" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="40" y="100" width="155" height="3" fill="#6db5ff" opacity="0.7"/>
+            <text x="53" y="122" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">INPUT</text>
+            <text x="53" y="141" font-family="JetBrains Mono,monospace" font-size="12" fill="#2b2118" font-weight="700">recipes</text>
+            <text x="53" y="158" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5a4a30">~10k rows · pg</text>
+          </g>
+          <g>
+            <rect x="280" y="100" width="200" height="80" rx="11" fill="rgba(255,253,246,0.85)" stroke="#d68d56" stroke-width="1.6"/>
+            <rect x="280" y="100" width="200" height="3" fill="#7aa58c" opacity="0.9"/>
+            <text x="293" y="122" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">CB · TF-IDF</text>
+            <text x="293" y="141" font-family="JetBrains Mono,monospace" font-size="12" fill="#2b2118" font-weight="700">tfidf.fit()</text>
+            <text x="293" y="158" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5a4a30">10k × 50k sparse</text>
+          </g>
+          <g>
+            <rect x="565" y="100" width="115" height="80" rx="11" fill="rgba(255,253,246,0.65)" stroke="rgba(43,33,24,0.10)" stroke-width="1"/>
+            <rect x="565" y="100" width="115" height="3" fill="#7aa58c" opacity="0.7"/>
+            <text x="578" y="122" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">SCORE</text>
+            <text x="578" y="141" font-family="JetBrains Mono,monospace" font-size="12" fill="#2b2118" font-weight="700">cb_score</text>
+            <text x="578" y="158" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5a4a30">cosine · top-K</text>
+          </g>
+
+          <circle cx="240" cy="130" r="5" fill="#d68d56"/>
+          <circle cx="240" cy="130" r="9" fill="#d68d56" opacity="0.25"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">B · Engineered blueprint — group là glass card có nhãn, edge gradient flow, token comet</div>
+    <div class="mockup-body" style="padding:0">
+      <div style="background:#f4ede0;background-image:radial-gradient(ellipse at top right,rgba(214,141,86,0.10),transparent 55%),radial-gradient(ellipse at bottom left,rgba(122,165,140,0.08),transparent 50%);padding:24px;font-family:'JetBrains Mono','SF Mono',Menlo,monospace;color:#2b2118;min-height:340px">
+        <svg viewBox="0 0 700 280" style="width:100%;max-width:680px;display:block;margin:0 auto">
+          <defs>
+            <marker id="B-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d68d56"/></marker>
+            <linearGradient id="B-edge" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stop-color="#8a7355" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#d68d56" stop-opacity="1"/>
+            </linearGradient>
+            <radialGradient id="B-token">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="1"/>
+              <stop offset="60%" stop-color="#d68d56" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#d68d56" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect x="20" y="50" width="180" height="180" rx="14" fill="rgba(255,253,246,0.45)" stroke="rgba(109,181,255,0.45)" stroke-width="1.2" stroke-dasharray="6 4"/>
+          <rect x="32" y="42" width="78" height="20" rx="10" fill="#6db5ff" opacity="0.95"/>
+          <text x="44" y="56" font-family="JetBrains Mono,monospace" font-size="10" fill="#fff" font-weight="700" letter-spacing="0.5">INPUT</text>
+
+          <rect x="240" y="50" width="440" height="180" rx="14" fill="rgba(255,253,246,0.45)" stroke="rgba(122,165,140,0.55)" stroke-width="1.2" stroke-dasharray="6 4"/>
+          <rect x="252" y="42" width="160" height="20" rx="10" fill="#7aa58c" opacity="0.95"/>
+          <text x="264" y="56" font-family="JetBrains Mono,monospace" font-size="10" fill="#fff" font-weight="700" letter-spacing="0.5">CB · CONTENT-BASED</text>
+
+          <path d="M 195 130 L 270 130" stroke="url(#B-edge)" stroke-width="2.2" fill="none" marker-end="url(#B-arr)"/>
+          <path d="M 480 130 L 555 130" stroke="url(#B-edge)" stroke-width="2.2" fill="none" marker-end="url(#B-arr)"/>
+
+          <g>
+            <rect x="40" y="100" width="155" height="80" rx="11" fill="rgba(255,253,246,0.7)" stroke="rgba(43,33,24,0.10)" stroke-width="1" filter="drop-shadow(0 4px 12px rgba(214,141,86,0.18))"/>
+            <rect x="40" y="100" width="155" height="3" fill="#6db5ff" opacity="0.8"/>
+            <text x="53" y="122" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">INPUT</text>
+            <text x="53" y="141" font-family="JetBrains Mono,monospace" font-size="12" fill="#2b2118" font-weight="700">recipes</text>
+            <text x="53" y="158" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5a4a30">~10k rows · pg</text>
+          </g>
+          <g>
+            <rect x="280" y="100" width="200" height="80" rx="11" fill="rgba(255,253,246,0.92)" stroke="#d68d56" stroke-width="2" filter="drop-shadow(0 0 14px rgba(214,141,86,0.55))"/>
+            <rect x="280" y="100" width="200" height="3" fill="#7aa58c"/>
+            <text x="293" y="122" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">CB · TF-IDF</text>
+            <text x="293" y="141" font-family="JetBrains Mono,monospace" font-size="12" fill="#2b2118" font-weight="700">tfidf.fit()</text>
+            <text x="293" y="158" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5a4a30">10k × 50k sparse</text>
+          </g>
+          <g>
+            <rect x="565" y="100" width="115" height="80" rx="11" fill="rgba(255,253,246,0.7)" stroke="rgba(43,33,24,0.10)" stroke-width="1" filter="drop-shadow(0 4px 12px rgba(122,165,140,0.18))"/>
+            <rect x="565" y="100" width="115" height="3" fill="#7aa58c" opacity="0.8"/>
+            <text x="578" y="122" font-family="JetBrains Mono,monospace" font-size="8" fill="#8a7355" letter-spacing="1.2">SCORE</text>
+            <text x="578" y="141" font-family="JetBrains Mono,monospace" font-size="12" fill="#2b2118" font-weight="700">cb_score</text>
+            <text x="578" y="158" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5a4a30">cosine · top-K</text>
+          </g>
+
+          <ellipse cx="232" cy="130" rx="22" ry="6" fill="url(#B-token)" opacity="0.9"/>
+          <circle cx="248" cy="130" r="6" fill="#ffd166" filter="drop-shadow(0 0 8px rgba(255,209,102,0.9))"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="pros-cons" style="margin-top:18px">
+  <div class="pros">
+    <h4>A · Calm grid</h4>
+    <ul>
+      <li>Background grid mảnh = "engineering paper" feel, hợp với mono</li>
+      <li>Group là vùng tint mờ → không cạnh tranh với node</li>
+      <li>Edge hairline đẹp khi 14 edge cùng hiện</li>
+      <li>Token chấm đơn giản → không phân tâm</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>B · Engineered blueprint</h4>
+    <ul>
+      <li>Group có nhãn pill rõ ràng → người mới scan nhóm nhanh hơn</li>
+      <li>Edge gradient + token comet → animation Play/Step "wow" hơn</li>
+      <li>Node có drop-shadow ấm → cảm giác glass card 3D thật sự</li>
+      <li>Hơi rườm — với 12 node + 14 edge có thể "noisy"</li>
+    </ul>
+  </div>
+</div>
+
+<div class="options" style="margin-top:24px">
+  <div class="option" data-choice="A" onclick="toggleSelect(this)"><div class="letter">A</div><div class="content"><h3>Calm grid</h3><p>Tối giản, paper engineering</p></div></div>
+  <div class="option" data-choice="B" onclick="toggleSelect(this)"><div class="letter">B</div><div class="content"><h3>Engineered blueprint</h3><p>Mạnh hơn, ăn ảnh khi animate</p></div></div>
+  <div class="option" data-choice="mix" onclick="toggleSelect(this)"><div class="letter">C</div><div class="content"><h3>Lai (mô tả text)</h3><p>VD: nền grid của A + token comet của B</p></div></div>
+</div>

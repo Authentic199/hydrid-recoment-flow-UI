@@ -1,0 +1,48 @@
+ ---
+  Tôi đang làm UI redesign cho project D:\FE\hydrid-recoment (static visualizer cho task M1.6 Hybrid Recommender, pure HTML/CSS/JS, không build step).
+
+  ## Tài liệu đầu vào
+
+  - **Spec đã chốt:** `D:\FE\hydrid-recoment\docs\superpowers\specs\2026-05-20-m1.6-visualizer-ui-redesign-design.md`
+  - **Mockup source of truth (visual):** `D:\FE\hydrid-recoment\.superpowers\brainstorm\50271-1779259900\content\final-composition-v2.html`
+  - **6 mockup tham khảo khác** trong cùng folder `.superpowers/brainstorm/50271-1779259900/content/` (aesthetic-direction, hybrid-variants, node-density, canvas-style, topbar-layout, final-composition).
+
+  Spec redesign visual layer (paper-warm + glass-frost + JetBrains Mono + token comet animation), KHÔNG đổi tech stack, KHÔNG đổi public API JS, KHÔNG đổi data flow — chỉ rewrite CSS, restructure topbar/dock, restyle side panel thành cards,
+  thêm 2 node OUTPUT (R_HYBRID, R_TOPK).
+
+  ## Yêu cầu
+
+  Tạo implementation plan chi tiết, lưu vào `D:\FE\hydrid-recoment\docs\superpowers\plans\2026-05-20-m1.6-visualizer-ui-redesign.md`.
+
+  Dùng skill `superpowers:writing-plans` (header bắt buộc, bite-sized step 2-5 phút, exact file paths, exact code blocks, manual verify steps cho UI changes — vì project này không có test framework, verify = mở browser quan sát theo
+  acceptance criteria mục 7 của spec).
+
+  ## Cách triển khai (QUAN TRỌNG — chống socket timeout)
+
+  Trước đây tôi gặp lỗi `socket connection closed unexpectedly` khi sinh plan dài 1 lượt. Lần này làm theo flow:
+
+  1. **Lượt 1:** Đọc spec + mockup v2 + scan các JS module hiện có (`index.html`, `css/styles.css`, `js/graph.js`, `js/panel.js`, `js/app.js`, `js/data.js`, `js/overview.js`, `js/playground.js`, `js/chat.js`, `js/math-viz.js`,
+  `data/m16-graph.json`, `data/m16-content.json`). Đọc song song. Sau đó xuất:
+     - Plan header (Goal / Architecture / Tech Stack)
+     - Mục lục các Task sẽ viết (chỉ tiêu đề + 1 dòng mô tả mỗi task)
+     - DỪNG. Hỏi: "Header + outline OK chưa? Có chỉnh gì trước khi tôi viết Task 1 không?"
+
+  2. **Mỗi lượt sau, viết đúng 1 Task:**
+     - Append Task N đầy đủ vào file plan (Write/Edit).
+     - Trả lời ngắn (≤ 5 dòng): "Đã viết Task N: <tên>. File length hiện tại ~X dòng. Tiếp Task N+1 (<tên>) chứ?"
+     - DỪNG, đợi tôi reply "tiếp" / "ok" / "continue" rồi mới viết task tiếp theo.
+
+  3. **Sau task cuối:**
+     - Self-review (spec coverage scan, placeholder scan, type/name consistency) như writing-plans skill yêu cầu.
+     - Nếu có lỗi, fix inline rồi báo.
+     - Cuối cùng offer execution choice: subagent-driven vs inline.
+
+  ## Ràng buộc nội dung plan
+
+  - File path tuyệt đối (D:\FE\hydrid-recoment\...).
+  - Mỗi step UI thay đổi phải có: code/CSS exact để paste, lệnh manual verify (vd. "Mở `index.html` trong Chrome, click node T_TFIDF, kiểm tra side panel có 5 card section riêng biệt với separator xanh rêu").
+  - Commit step sau mỗi task: `git add ...` + commit message conventional commits.
+  - Mọi acceptance criteria mục 7 của spec phải được phủ ít nhất 1 task.
+  - KHÔNG dùng placeholder ("TBD", "tương tự task N", "implement later"...).
+
+  Bắt đầu lượt 1 đi.

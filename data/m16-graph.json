@@ -1,0 +1,100 @@
+{
+  "training": {
+    "label": "Flow Training (offline)",
+    "description": "Chạy 1 lần / re-train định kỳ trên máy local. Output: 3 artifact (tfidf.pkl, svd.pkl, recipe_embeddings table) + 1 báo cáo eval.",
+    "subgraphs": [
+      { "id": "IN_T", "label": "Inputs · data/foodcom", "x": 60, "y": 50, "w": 1480, "h": 110 },
+      { "id": "CB_T", "label": "Content-Based path", "x": 60, "y": 200, "w": 280, "h": 360 },
+      { "id": "EMB_T", "label": "Embedding path", "x": 360, "y": 200, "w": 460, "h": 360 },
+      { "id": "CF_T", "label": "Collaborative-Filter path", "x": 840, "y": 200, "w": 280, "h": 360 },
+      { "id": "EV_T", "label": "Eval phase", "x": 1140, "y": 200, "w": 400, "h": 360 },
+      { "id": "OUT_T", "label": "Output report", "x": 60, "y": 600, "w": 880, "h": 240 },
+      { "id": "OUT_RANK_T", "label": "Output · Ranker (M1.7 boundary)", "x": 980, "y": 600, "w": 560, "h": 240 }
+    ],
+    "nodes": [
+      { "id": "T_RAW", "label": "RAW_recipes.csv", "sub": "≈10k món", "icon": "📄", "group": "IN", "x": 130, "y": 80, "w": 200, "h": 60 },
+      { "id": "T_TRAIN", "label": "interactions_train.csv", "sub": "ratings 1-5", "icon": "📄", "group": "IN", "x": 470, "y": 80, "w": 220, "h": 60 },
+      { "id": "T_VAL", "label": "interactions_validation.csv", "sub": "α tuning", "icon": "📄", "group": "IN", "x": 830, "y": 80, "w": 240, "h": 60 },
+      { "id": "T_TEST", "label": "interactions_test.csv", "sub": "final eval (touch 1×)", "icon": "🔒", "group": "IN", "x": 1230, "y": 80, "w": 240, "h": 60 },
+
+      { "id": "T_TFIDF", "label": "ContentBasedRecommender.fit", "sub": "TF-IDF · ngram(1,2)", "icon": "🧮", "group": "CB", "x": 90, "y": 250, "w": 220, "h": 60 },
+      { "id": "T_TFIDFPKL", "label": "tfidf_vectorizer.pkl", "sub": "backend/models/", "icon": "💾", "group": "CB", "x": 90, "y": 460, "w": 220, "h": 60 },
+
+      { "id": "T_EMBED", "label": "compute_recipe_embeddings", "sub": "MiniLM · dim=384", "icon": "🧬", "group": "EMB", "x": 380, "y": 250, "w": 220, "h": 60 },
+      { "id": "T_MIGRATE", "label": "alembic upgrade head", "sub": "0002_recipe_embeddings.py", "icon": "🛠", "group": "EMB", "x": 620, "y": 250, "w": 200, "h": 60 },
+      { "id": "T_UPSERT", "label": "upsert_to_pgvector", "sub": "bulk INSERT", "icon": "⤴", "group": "EMB", "x": 380, "y": 360, "w": 220, "h": 60 },
+      { "id": "T_PGV", "label": "recipe_embeddings", "sub": "pgvector(384) + HNSW", "icon": "🗄", "group": "EMB", "x": 620, "y": 460, "w": 200, "h": 60 },
+
+      { "id": "T_SVD", "label": "SVDRecommender.fit", "sub": "Funk SVD · n_factors=50", "icon": "🔢", "group": "CF", "x": 870, "y": 250, "w": 220, "h": 60 },
+      { "id": "T_SVDPKL", "label": "svd_model.pkl", "sub": "backend/models/", "icon": "💾", "group": "CF", "x": 870, "y": 460, "w": 220, "h": 60 },
+
+      { "id": "T_ALPHA", "label": "Alpha tuning", "sub": "grid α ∈ {0,0.2..1}", "icon": "🎚", "group": "EVAL", "x": 1170, "y": 250, "w": 220, "h": 60 },
+      { "id": "T_EVAL", "label": "run_eval.py", "sub": "6 model · NDCG/P/R", "icon": "📏", "group": "EVAL", "x": 1170, "y": 360, "w": 220, "h": 60 },
+
+      { "id": "T_REPORT", "label": "eval-*-m1.6.md", "sub": "AC: NDCG_hybrid > NDCG_pop", "icon": "📋", "group": "EVAL", "x": 560, "y": 720, "w": 280, "h": 60 },
+
+      { "id": "R_HYBRID", "label": "hybrid_score", "sub": "α·CF + (1−α)·CB", "icon": "🎯", "group": "OUTPUT", "x": 1010, "y": 640, "w": 240, "h": 60 },
+      { "id": "R_TOPK", "label": "→ M1.7 API", "sub": "top-K · sort desc", "icon": "📤", "group": "OUTPUT", "x": 1280, "y": 640, "w": 240, "h": 60 }
+    ],
+    "edges": [
+      { "from": "T_RAW", "to": "T_TFIDF" },
+      { "from": "T_TFIDF", "to": "T_TFIDFPKL" },
+      { "from": "T_RAW", "to": "T_EMBED" },
+      { "from": "T_EMBED", "to": "T_UPSERT" },
+      { "from": "T_MIGRATE", "to": "T_PGV", "label": "schema" },
+      { "from": "T_UPSERT", "to": "T_PGV" },
+      { "from": "T_TRAIN", "to": "T_SVD" },
+      { "from": "T_SVD", "to": "T_SVDPKL" },
+      { "from": "T_VAL", "to": "T_ALPHA" },
+      { "from": "T_TFIDFPKL", "to": "T_ALPHA", "dashed": true, "label": "load" },
+      { "from": "T_SVDPKL", "to": "T_ALPHA", "dashed": true, "label": "load" },
+      { "from": "T_ALPHA", "to": "T_EVAL", "label": "α*" },
+      { "from": "T_TEST", "to": "T_EVAL" },
+      { "from": "T_TFIDFPKL", "to": "T_EVAL", "dashed": true },
+      { "from": "T_SVDPKL", "to": "T_EVAL", "dashed": true },
+      { "from": "T_PGV", "to": "T_EVAL", "dashed": true, "label": "load" },
+      { "from": "T_EVAL", "to": "T_REPORT" },
+      { "from": "T_EVAL", "to": "R_HYBRID", "dashed": true, "label": "α*" },
+      { "from": "R_HYBRID", "to": "R_TOPK" }
+    ]
+  },
+  "recommend": {
+    "label": "Flow Recommend (online · per request)",
+    "description": "Mỗi request từ M1.7 API. Mục tiêu p95 < 500ms. Không re-train, không re-encode trong hot path.",
+    "subgraphs": [
+      { "id": "BOOT_R", "label": "Boot phase · 1 lần khi FastAPI start", "x": 60, "y": 50, "w": 1480, "h": 130 },
+      { "id": "HOT_R", "label": "Hot path · per request", "x": 60, "y": 220, "w": 1480, "h": 620 }
+    ],
+    "nodes": [
+      { "id": "R_TFIDF", "label": "Load tfidf.pkl", "sub": "ContentBasedRecommender", "icon": "📦", "group": "BOOT", "x": 110, "y": 90, "w": 220, "h": 60 },
+      { "id": "R_SVD", "label": "Load svd.pkl", "sub": "SVDRecommender", "icon": "📦", "group": "BOOT", "x": 460, "y": 90, "w": 220, "h": 60 },
+      { "id": "R_EMBSTORE", "label": "Init EmbeddingStore", "sub": "InMem | PgVector", "icon": "📦", "group": "BOOT", "x": 810, "y": 90, "w": 220, "h": 60 },
+      { "id": "R_RANKER", "label": "HybridRanker(α*)", "sub": "singleton", "icon": "🎯", "group": "BOOT", "x": 1160, "y": 90, "w": 240, "h": 60 },
+
+      { "id": "R_API", "label": "POST /recommendations", "sub": "user_id · meal_slot", "icon": "🌐", "group": "HOT", "x": 100, "y": 260, "w": 220, "h": 60 },
+      { "id": "R_FILTER", "label": "M1.4 allergen_hard_filter", "sub": "HARD 100% · drop unsafe", "icon": "🚫", "group": "HOT", "x": 100, "y": 380, "w": 220, "h": 60 },
+      { "id": "R_CSP", "label": "M1.5 CSP/LP feasibility", "sub": "cap candidates ≤ 500", "icon": "⚖", "group": "HOT", "x": 100, "y": 500, "w": 220, "h": 60 },
+      { "id": "R_LIKED", "label": "liked_recipes_for_user", "sub": "filter rating ≥ 4★", "icon": "❤", "group": "HOT", "x": 460, "y": 380, "w": 220, "h": 60 },
+      { "id": "R_DEC", "label": "n_ratings ≥ 20 & có liked?", "sub": "branch decision", "icon": "🔀", "group": "DEC", "x": 800, "y": 380, "w": 220, "h": 70 },
+      { "id": "R_COLD", "label": "Cold branch", "sub": "cb.user_vector → cb.score", "icon": "❄", "group": "HOT", "x": 1130, "y": 320, "w": 220, "h": 60 },
+      { "id": "R_HYBRID", "label": "Hybrid branch", "sub": "α·svd/5 + (1-α)·cb", "icon": "🔥", "group": "HOT", "x": 1130, "y": 460, "w": 220, "h": 60 },
+      { "id": "R_EXPLAIN", "label": "_explain_tags", "sub": "similar_to_liked / balanced…", "icon": "🏷", "group": "HOT", "x": 800, "y": 580, "w": 220, "h": 60 },
+      { "id": "R_RETURN", "label": "Return list[(id, score, expl)]", "sub": "top-K · sort desc", "icon": "📤", "group": "HOT", "x": 460, "y": 580, "w": 240, "h": 60 }
+    ],
+    "edges": [
+      { "from": "R_TFIDF", "to": "R_RANKER", "dashed": true },
+      { "from": "R_SVD", "to": "R_RANKER", "dashed": true },
+      { "from": "R_EMBSTORE", "to": "R_RANKER", "dashed": true },
+      { "from": "R_API", "to": "R_FILTER" },
+      { "from": "R_FILTER", "to": "R_CSP" },
+      { "from": "R_CSP", "to": "R_LIKED" },
+      { "from": "R_LIKED", "to": "R_DEC" },
+      { "from": "R_RANKER", "to": "R_DEC", "dashed": true, "label": "inject" },
+      { "from": "R_DEC", "to": "R_COLD", "label": "No (n<20)" },
+      { "from": "R_DEC", "to": "R_HYBRID", "label": "Yes" },
+      { "from": "R_COLD", "to": "R_EXPLAIN" },
+      { "from": "R_HYBRID", "to": "R_EXPLAIN" },
+      { "from": "R_EXPLAIN", "to": "R_RETURN" }
+    ]
+  }
+}
